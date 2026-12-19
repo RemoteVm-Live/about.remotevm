@@ -8,8 +8,6 @@
     <meta name="keywords" content="مستندات, پارامتر URL, لایو استریم, تماس تصویری, Live.RemoteVM, راهنما, لینک‌سازی, WebRTC">
     <meta name="author" content="RemoteVM Team">
     <title>مستندات فنی - Live.RemoteVM</title>
-    <link rel="canonical" href="https://about.remotevm.ir/docs/">
-    <meta name="theme-color" content="#05080f">
     <link rel="icon" type="image/png" href="../favicon.png">
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
@@ -195,7 +193,7 @@
                         <li><a href="#link-generator">مولد لینک</a></li>
                         <li><a href="#parameters">جدول پارامترها</a></li>
                         <li><a href="#use-cases">مثال‌های کاربردی</a></li>
-                        <li><a href="#security-note">نکته امنیتی</a></li>\n                        <li><a href="#faq">سوالات متداول</a></li>
+                        <li><a href="#faq">سوالات متداول</a></li>
                     </ul>
                 </nav>
             </aside>
@@ -264,7 +262,7 @@
                                 </tr>
                                 <tr>
                                     <td><code class="highlight">password</code></td>
-                                    <td>برای اتاق رمز عبور تعیین می‌کند. از قراردادن رمزهای حساس در لینک قابل اشتراک خودداری کنید.</td>
+                                    <td>برای اتاق رمز عبور تعیین می‌کند.</td>
                                     <td><code>&password=Secure123</code></td>
                                 </tr>
                                 <tr>
@@ -307,7 +305,7 @@
                     </div>
                 </section>
 
-                <section class="section" id="security-note">\n                    <h2 class="section-title">نکته امنیتی درباره لینک‌های دارای رمز عبور</h2>\n                    <p>پارامتر <code class="highlight">password</code> بخشی از URL است و ممکن است در تاریخچه مرورگر، گزارش‌های سرور یا ابزارهای تحلیل ثبت شود. از رمزهای تکراری یا حساس استفاده نکنید و لینک دارای رمز را فقط از مسیر قابل اعتماد به اشتراک بگذارید. اگر سرویس روش امن‌تری برای ورود یا مدیریت دسترسی ارائه می‌کند، آن روش را در اولویت قرار دهید.</p>\n                </section>\n\n                <section class="section" id="use-cases">
+                <section class="section" id="use-cases">
                     <h2 class="section-title">مثال‌های کاربردی</h2>
                     <h4>۱. اتاق جلسه امن و خصوصی</h4>
                     <p><strong>لینک برای مدیر (Host):</strong></p>
@@ -331,7 +329,7 @@
                     <h2 class="section-title">سوالات متداول</h2>
                     <p><strong class="strong">امنیت این پلتفرم چگونه است؟</strong></p>
                     <p>
-                        WebRTC از سازوکارهای رمزنگاری انتقال مانند DTLS-SRTP استفاده می‌کند. مسیر اتصال ممکن است مستقیم یا از طریق زیرساخت واسط باشد؛ بنابراین بدون بررسی معماری و تنظیمات هر نشست، نباید آن را معادل تضمین رمزنگاری سرتاسری در تمام سناریوها دانست.
+                        Live.RemoteVM بر پایه WebRTC کار می‌کند که به صورت پیش‌فرض از رمزنگاری سرتاسری (End-to-End Encryption) با پروتکل‌های DTLS-SRTP پشتیبانی می‌کند. این یعنی در اکثر مواقع (اتصالات Peer-to-Peer)، داده‌های شما مستقیماً بین کاربران رمزنگاری شده و از سرورهای ما عبور نمی‌کند.
                     </p>
                     <p><strong class="strong">چرا گاهی تصویر با تاخیر ارسال می‌شود؟</strong></p>
                     <p>
@@ -342,7 +340,7 @@
         </div>
 
         <footer class="footer-text">
-            <p>© ۱۴۰۲ - ۱۴۰۵ تمامی حقوق برای <a href="https://remotevm.ir">RemoteVM.ir</a> محفوظ است.</p>
+            <p>© ۱۴۰۲ - ۱۴۰۳ تمامی حقوق برای <a href="https://remotevm.ir">RemoteVM.ir</a> محفوظ است.</p>
         </footer>
     </div>
     
