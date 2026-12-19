@@ -1,13 +1,20 @@
 # about.remotevm — RemoteVM Official
 
-Official Persian RTL RemoteVM site. The Gpt-design branch intentionally preserves the original page structure, copy, neon/cyber styling, and Tawk.to integration while applying incremental fixes and adding an ecosystem section.
+Persian RTL landing page for the RemoteVM ecosystem, published with GitHub Pages at [about.remotevm.ir](https://about.remotevm.ir/).
 
 ## Main files
-- index.html: original page structure, content, inline CSS and JavaScript.
-- docs/index.html: original technical documentation.
-- 404.html: branded not-found page.
-- CNAME: about.remotevm.ir.
-- robots.txt and sitemap.xml: crawler metadata.
+- `index.html`: responsive company/about landing page, high-tech navigation and hero, ecosystem/service cards, feature overview, CTA and Tawk.to integration.
+- `docs/index.html`: Live.RemoteVM usage documentation, URL parameters, examples and security notes.
+- `404.html`: branded not-found page.
+- `assets/images/og-cover.svg`: social sharing cover.
+- `CNAME`: custom domain configuration for `about.remotevm.ir`.
+- `robots.txt` and `sitemap.xml`: crawler metadata.
 
-## Design constraints
-Do not replace the original visual identity or remove existing content. Keep improvements incremental and compatible with GitHub Pages.
+## Design system
+The site retains its dark cyber/tech identity: near-black surfaces, cyan as the primary accent, restrained magenta and mint highlights, Vazirmatn typography, subtle grid texture and glass-like panels. The implementation uses semantic HTML, vanilla CSS and JavaScript; no frontend framework or build step is required.
+
+## Accessibility and performance
+Responsive layouts, visible keyboard focus, semantic landmarks, descriptive metadata and reduced-motion support are included. Avoid adding motion or visual effects that interfere with readability or reduced-motion preferences.
+
+## Deployment
+The site is a static GitHub Pages project. Keep production domain configuration and existing service integrations intact when working on feature branches.
