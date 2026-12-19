@@ -171,12 +171,13 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
    if(inside){startAmbient();schedule();}
    else{stopAuto();stopAmbient();}
  };
+ // Initialize from the actual viewport before ScrollTrigger's first refresh.
+ updateVisibility();
  if(ST){
    visibilityTrigger=ST.create({trigger:visual,start:'top bottom',end:'bottom top',onToggle:self=>{inside=self.isActive;if(inside){startAmbient();schedule();}else{stopAuto();stopAmbient();}}});
  }else{
    window.addEventListener('scroll',updateVisibility,{passive:true});
    window.addEventListener('resize',updateVisibility);
-   updateVisibility();
  }
  buttons.forEach((b,i)=>b.addEventListener('click',()=>{stopAuto();show(i);}));
  const onVisibility=()=>{if(document.hidden){stopAuto();stopAmbient();}else updateVisibility();};
