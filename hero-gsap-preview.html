@@ -119,32 +119,68 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
    if(reduce||!inside||document.hidden)return;
    const scene=scenes[current];
    ambient=gsap.timeline({repeat:-1,defaults:{ease:'none'}});
-   const orbits=scene.querySelectorAll('.orbit');
-   orbits.forEach((el,i)=>ambient.to(el,{rotation:i%2?-360:360,transformOrigin:'50% 50%',duration:38+i*11},0));
-   const pulses=scene.querySelectorAll('.pulse-ring,.endpoint-pulse circle,.world-pulses circle');
-   if(pulses.length)ambient.to(pulses,{attr:{r:(i,t)=>Number(t.getAttribute('r'))+12},opacity:.12,duration:2.2,stagger:.28,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+   if(current===1){
+     // Conference: rotate the central link field and send visible signal pulses.
+     ambient.to(scene.querySelector('.hub-inner'),{rotation:360,transformOrigin:'50% 50%',duration:12},0);
+     ambient.to(scene.querySelector('.hub'),{attr:{r:72},opacity:.55,duration:1.7,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.endpoint-pulse circle'),{attr:{r:29},opacity:.08,duration:1.8,stagger:.3,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.endpoint .node,.endpoint .node-v'),{scale:1.45,transformOrigin:'50% 50%',duration:.8,stagger:.32,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+   }else if(current===3){
+     // Global delivery: slow globe rotation, expanding edge rings and moving signal dash.
+     ambient.to(scene.querySelector('.globe-lines'),{rotation:360,transformOrigin:'50% 50%',duration:54},0);
+     ambient.to(scene.querySelectorAll('.world-pulses circle'),{attr:{r:34},opacity:.06,duration:2,stagger:.38,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.world-nodes .node,.world-nodes .node-v'),{scale:1.35,transformOrigin:'50% 50%',duration:.9,stagger:.28,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelector('.global-beam'),{strokeDashoffset:-180,duration:3},0);
+   }else{
+     scene.querySelectorAll('.orbit').forEach((el,i)=>ambient.to(el,{rotation:i%2?-360:360,transformOrigin:'50% 50%',duration:38+i*11},0));
+     const rings=scene.querySelectorAll('.pulse-ring');
+     if(rings.length)ambient.to(rings,{attr:{r:(i,t)=>Number(t.getAttribute('r'))+12},opacity:.12,duration:2.2,stagger:.28,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+   }
  };
  const schedule=()=>{
    stopAuto();
    if(reduce||disposed||!inside||document.hidden)return;
    auto=gsap.delayedCall(5.2,()=>{show(current+1);});
  };
+ function animatePaths(scene,tl){
+   scene.querySelectorAll('.route,.beam,.module-link').forEach((path,i)=>{
+     let length=0;
+     try{length=path.getTotalLength();}catch(_){}
+     if(!Number.isFinite(length)||length<1)return;
+     gsap.set(path,{strokeDasharray:length,strokeDashoffset:length,autoAlpha:.18});
+     tl.to(path,{strokeDashoffset:0,autoAlpha:1,duration:Math.min(1.65,Math.max(.75,length/360)),ease:'power2.inOut'},.3+i*.07);
+   });
+ }
  function show(next){
    next=(next+4)%4;
    if(next===current){schedule();return;}
    const from=scenes[current],to=scenes[next],previous=current;
-   current=next;setMeta(current);
-   stopAmbient();
+   current=next;setMeta(current);stopAmbient();
    const tl=gsap.timeline({defaults:{overwrite:'auto'},onComplete:()=>{startAmbient();schedule();}});
-   tl.to(from,{autoAlpha:0,scale:.88,rotationY:previous%2?12:-12,z:-100,duration:.62,ease:'power3.in'},0);
-   tl.to(from.querySelector('.scene-art'),{rotationZ:previous%2?5:-5,scale:.93,duration:.6,ease:'power2.in'},0);
-   tl.fromTo(to,{autoAlpha:0,scale:1.13,rotationY:next%2?-15:15,z:120},{autoAlpha:1,scale:1,rotationY:0,z:0,duration:1.05,ease:'power4.out'},.2);
-   tl.fromTo(to.querySelector('.scene-art'),{rotationZ:next%2?-8:8,scale:.86},{rotationZ:0,scale:1,duration:1.2,ease:'expo.out'},.2);
-   tl.fromTo(to.querySelectorAll('.scene-label'),{autoAlpha:0,y:22,x:next%2?18:-18},{autoAlpha:1,y:0,x:0,duration:.65,stagger:.13,ease:'power3.out'},.52);
-   const nodes=to.querySelectorAll('.node,.node-v,.core-dot,.sync-points circle');
-   if(nodes.length)tl.fromTo(nodes,{scale:.15,transformOrigin:'center center'},{scale:1,duration:.55,stagger:.045,ease:'back.out(1.7)'},.34);
-   const paths=to.querySelectorAll('.route,.beam,.module-link');
-   if(paths.length)tl.fromTo(paths,{strokeDasharray:'5 13',strokeDashoffset:110,autoAlpha:.15},{strokeDashoffset:0,autoAlpha:.9,duration:1.25,stagger:.07,ease:'power2.inOut'},.28);
+   tl.to(from,{autoAlpha:0,scale:.9,rotationY:previous%2?10:-10,z:-90,duration:.58,ease:'power3.in'},0);
+   tl.to(from.querySelector('.scene-art'),{rotationZ:previous%2?4:-4,scale:.95,duration:.58,ease:'power2.in'},0);
+   tl.fromTo(to,{autoAlpha:0,scale:1.1,rotationY:next%2?-12:12,z:90},{autoAlpha:1,scale:1,rotationY:0,z:0,duration:1.02,ease:'power4.out'},.18);
+   tl.fromTo(to.querySelector('.scene-art'),{rotationZ:next%2?-5:5,scale:.9},{rotationZ:0,scale:1,duration:1.12,ease:'expo.out'},.18);
+   tl.fromTo(to.querySelectorAll('.scene-label'),{autoAlpha:0,y:18,x:next%2?14:-14},{autoAlpha:1,y:0,x:0,duration:.62,stagger:.12,ease:'power3.out'},.5);
+   if(next===1){
+     // Conference scene: make the hub and four endpoints resolve in sequence.
+     tl.fromTo(to.querySelector('.hub'),{scale:.55,transformOrigin:'50% 50%',autoAlpha:.2},{scale:1,autoAlpha:1,duration:.8,ease:'back.out(1.5)'},.3);
+     tl.fromTo(to.querySelector('.hub-glyph'),{scale:.2,rotation:-90,transformOrigin:'50% 50%'},{scale:1,rotation:0,duration:.7,ease:'back.out(1.8)'},.52);
+     tl.fromTo(to.querySelectorAll('.endpoint .node,.endpoint .node-v'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.52,stagger:.13,ease:'back.out(2)'},.48);
+     tl.fromTo(to.querySelectorAll('.endpoint-pulse circle'),{attr:{r:7},autoAlpha:0},{attr:{r:19},autoAlpha:.65,duration:.7,stagger:.12,ease:'power2.out'},.55);
+     animatePaths(to,tl);
+   }else if(next===3){
+     // Global scene: reveal the globe first, then draw routes and light up edge nodes.
+     tl.fromTo(to.querySelector('.globe-lines'),{scale:.78,rotation:-18,transformOrigin:'50% 50%',autoAlpha:.2},{scale:1,rotation:0,autoAlpha:1,duration:1.15,ease:'expo.out'},.22);
+     tl.fromTo(to.querySelectorAll('.world-nodes circle'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.55,stagger:.12,ease:'back.out(2)'},.65);
+     tl.fromTo(to.querySelectorAll('.world-pulses circle'),{attr:{r:8},autoAlpha:0},{attr:{r:21},autoAlpha:.6,duration:.75,stagger:.14,ease:'power2.out'},.72);
+     animatePaths(to,tl);
+     tl.fromTo(to.querySelector('.global-beam'),{strokeDasharray:500,strokeDashoffset:500},{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},.45);
+   }else{
+     const nodes=to.querySelectorAll('.node,.node-v,.core-dot,.sync-points circle');
+     if(nodes.length)tl.fromTo(nodes,{scale:.15,transformOrigin:'50% 50%'},{scale:1,duration:.55,stagger:.045,ease:'back.out(1.7)'},.34);
+     animatePaths(to,tl);
+   }
    return tl;
  }
  // Establish a visible first frame before starting any optional scroll behavior.
