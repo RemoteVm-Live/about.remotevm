@@ -56,14 +56,14 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
 <article class="scene" data-scene="1" aria-label="تماس تصویری بدون نمایش آواتار">
 <div class="scene-art">
 <svg viewBox="0 0 640 600" role="img" aria-label="شبکه اتصال هم‌زمان چند نقطه">
-<defs><radialGradient id="hubGrad"><stop stop-color="#8cf5e7" stop-opacity=".5"/><stop offset="1" stop-color="#0b1a29" stop-opacity="0"/></radialGradient></defs>
+<defs><radialGradient id="conferenceHubGlow" gradientUnits="userSpaceOnUse" cx="320" cy="300" r="116"><stop offset="0" stop-color="#62e9df" stop-opacity=".22"/><stop offset=".48" stop-color="#287f91" stop-opacity=".09"/><stop offset="1" stop-color="#287f91" stop-opacity="0"/></radialGradient><linearGradient id="conferenceBeam" gradientUnits="userSpaceOnUse" x1="126" y1="192" x2="520" y2="210"><stop stop-color="#9d8cff" stop-opacity="0"/><stop offset=".5" stop-color="#62f2e6" stop-opacity=".95"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></linearGradient></defs>
 <g class="network-grid"><circle class="gridwire" cx="320" cy="300" r="240"/><circle class="gridwire" cx="320" cy="300" r="185"/><path class="gridwire" d="M80 300h480M320 60v480M150 130l340 340M490 130L150 470"/></g>
 <g class="network-routes"><path class="wire route" d="M320 300Q160 105 126 192"/><path class="wire route violet" d="M320 300Q460 90 520 210"/><path class="wire route" d="M320 300Q135 420 170 455"/><path class="wire route violet" d="M320 300Q480 455 490 430"/><path class="wire route" d="M126 192Q300 30 520 210"/><path class="wire route violet" d="M170 455Q350 560 490 430"/></g>
-<circle cx="320" cy="300" r="115" fill="url(#hubGrad)"/><circle class="hub" cx="320" cy="300" r="58" fill="none" stroke="#8cf5e7" stroke-width="1.4"/><circle class="hub-inner" cx="320" cy="300" r="33" fill="#59dce51a" stroke="#8cf5e766"/>
+<circle cx="320" cy="300" r="115" fill="url(#conferenceHubGlow)"/><circle class="hub" cx="320" cy="300" r="58" fill="none" stroke="#8cf5e7" stroke-width="1.4"/><circle class="hub-inner" cx="320" cy="300" r="33" fill="#59dce51a" stroke="#8cf5e766"/>
 <g class="hub-glyph" fill="none" stroke="#b5fff4" stroke-width="2"><path d="M301 300h38M320 281v38"/><circle cx="320" cy="300" r="11"/></g>
 <g class="endpoint"><circle class="node" cx="126" cy="192" r="11"/><circle class="node-v" cx="520" cy="210" r="11"/><circle class="node" cx="170" cy="455" r="11"/><circle class="node-v" cx="490" cy="430" r="11"/></g>
 <g class="endpoint-pulse"><circle class="pulse-ring" cx="126" cy="192" r="18"/><circle class="pulse-ring" cx="520" cy="210" r="18"/><circle class="pulse-ring" cx="170" cy="455" r="18"/><circle class="pulse-ring" cx="490" cy="430" r="18"/></g>
-<path class="beam beam-route" d="M126 192Q320 300 520 210"/>
+<path class="beam beam-route" stroke="url(#conferenceBeam)" d="M126 192Q320 300 520 210"/>
 </svg>
 <div class="scene-label label-a"><strong>VIDEO CONFERENCE</strong><span>4 NODES / LOW LATENCY</span></div><div class="scene-label label-b"><strong>PEER LINKS SECURED</strong><span>SYNC / ENCRYPTED</span></div>
 </div></article>
