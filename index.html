@@ -781,7 +781,7 @@
         gsap.set([core, labels, status], { autoAlpha: 0, y: 8 });
         gsap.set(paths, { strokeDashoffset: 1000 });
         gsap.set(nodes, { autoAlpha: 0, scale: 0.35, transformOrigin: "50% 50%" });
-        gsap.set(orbits, { autoAlpha: 0, scale: 0.94, transformOrigin: "50% 50%" });
+        gsap.set(orbits, { autoAlpha: 0, transformOrigin: "50% 50%" });
 
         const intro = gsap.timeline({
           defaults: { ease: "power2.out" },
@@ -790,7 +790,7 @@
         intro.addLabel("frame")
           .to(frame, { autoAlpha: 1, y: 0, scale: 1, duration: 0.85 }, "frame")
           .addLabel("topology", "-=0.3")
-          .to(orbits, { autoAlpha: 1, scale: 1, duration: 1.15, stagger: 0.12 }, "topology")
+          .to(orbits, { autoAlpha: 1, duration: 1.15, stagger: 0.12 }, "topology")
           .to(paths, { strokeDashoffset: 0, duration: 1.65, stagger: 0.14, ease: "power1.inOut" }, "topology+=0.08")
           .addLabel("nodes", "-=0.75")
           .to(nodes, { autoAlpha: 0.86, scale: 1, duration: 0.42, stagger: 0.09, ease: "back.out(1.7)" }, "nodes")
