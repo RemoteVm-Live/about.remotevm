@@ -1,722 +1,115 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="RemoteVM - پلتفرم پیشرفته برای لایو استریم سینمایی و تماس‌های تصویری با کیفیت بالا و بدون مرز">
-    <meta name="keywords" content="لایو استریم, تماس تصویری, RemoteVM, ویدئو کنفرانس, استریمینگ">
-    <meta name="author" content="RemoteVM Team">
-    <link rel="canonical" href="https://about.remotevm.ir/">
-    <meta name="theme-color" content="#05080f">
-    <meta property="og:locale" content="fa_IR">
-    <meta property="og:site_name" content="RemoteVM">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta property="og:title" content="RemoteVM - درباره ما">
-    <meta property="og:description" content="آینده ارتباطات دیجیتال با RemoteVM: لایو استریم با کیفیت 4K و تماس‌های تصویری امن و شفاف.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://about.remotevm.ir">
-    <meta property="og:image" content="https://about.remotevm.ir/assets/images/og-cover.svg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image-alt" content="لوگوی RemoteVM">
-    <title>RemoteVM - لایو استریم و تماس تصویری</title>
-    <link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.0/dist/Vazirmatn-font-face.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">    
-    <style>
-        :root {
-            --primary-color: #00e1ff;
-            --primary-color-rgb: 0, 225, 255;
-            --secondary-color: #ff00e1;
-            --secondary-color-rgb: 255, 0, 225;
-            --accent-color: #00ff8c;
-            --accent-color-rgb: 0, 255, 140;
-            --background-dark: #05080f;
-            --container-background: rgba(8, 12, 22, 0.92);
-            --card-background: rgba(12, 18, 30, 0.9);
-            --text-color: #b0c4de;
-            --text-color-rgb: 176, 196, 222;
-            --text-highlight: #ffffff;
-            --text-muted: #a0b0cc;
-            --font-family: 'Vazirmatn', 'Arial', sans-serif;
-            --glitch-color-1: var(--primary-color);
-            --glitch-color-2: var(--secondary-color);
-            --glitch-color-3: #ff3c3c; /* Red for RGB split */
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body, html {
-            min-height: 100vh;
-            font-family: var(--font-family);
-            background-color: var(--background-dark);
-            color: var(--text-color);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        .page-wrapper {
-            position: relative;
-            width: 100%;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 40px 20px;
-        }
-
-        /* Background Effects */
-        .background-effects {
-            position: fixed;
-            top: 0;
-            inset-inline-start: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .background-grid {
-            background-image:
-                linear-gradient(rgba(var(--primary-color-rgb), 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(var(--primary-color-rgb), 0.04) 1px, transparent 1px);
-            background-size: 40px 40px;
-            animation: moveGridBg 20s linear infinite paused;
-            opacity: 0.5;
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            will-change: background-position;
-        }
-        .background-grid.visible {
-            animation-play-state: running;
-        }
-        @keyframes moveGridBg {
-            0% { background-position: 0 0; }
-            100% { background-position: 80px 80px; }
-        }
-
-        .scanline-overlay {
-            position: absolute;
-            top: 0;
-            inset-inline-start: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(transparent 50%, rgba(0, 0, 0, 0.15) 50%);
-            background-size: 100% 4px;
-            animation: scanlineAnim 15s linear infinite paused;
-            opacity: 0.5;
-            will-change: background-position;
-        }
-        .scanline-overlay.visible {
-            animation-play-state: running;
-        }
-        @keyframes scanlineAnim {
-            0% { background-position: 0 0; }
-            100% { background-position: 0 100px; }
-        }
-
-        .header-section {
-            text-align: center;
-            margin-bottom: 50px;
-            z-index: 2;
-            position: relative;
-        }
-
-        .logo-core {
-            font-size: 4rem;
-            font-weight: 700;
-            color: var(--text-highlight);
-            margin-bottom: 15px;
-            text-shadow: 0 0 10px var(--primary-color), 0 0 22px var(--primary-color), 0 0 5px var(--secondary-color);
-            display: inline-block;
-            animation: logoGlitch 5s infinite alternate, subtlePulse 3s infinite ease-in-out;
-            position: relative;
-        }
-        .logo-core span { color: var(--primary-color); }
-        
-        @keyframes logoGlitch {
-            0%, 100% { transform: skew(0); }
-            49% { transform: skew(0); }
-            50% { transform: skew(0.5deg, -0.2deg); text-shadow: 0 0 12px var(--secondary-color), 2px 2px 0 var(--primary-color), -2px -2px 0 var(--accent-color); }
-            51% { transform: skew(0); }
-        }
-        @keyframes subtlePulse {
-            0%, 100% { transform: scale(1) skew(0); }
-            50% { transform: scale(1.02) skew(0); }
-        }
-
-        .main-title {
-            font-size: 2.4rem;
-            color: var(--text-highlight);
-            margin-bottom: 10px;
-            font-weight: 500;
-            letter-spacing: 1px;
-            text-shadow: 0 0 8px rgba(var(--primary-color-rgb), 0.7);
-        }
-
-        .subtitle {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            font-weight: 300;
-            max-width: 600px;
-            margin: 0 auto;
-            text-shadow: 0 0 5px rgba(var(--text-color-rgb), 0.3);
-        }
-
-        .content-container {
-            z-index: 1;
-            background: var(--container-background);
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 0 60px rgba(var(--primary-color-rgb), 0.2),
-                        0 0 30px rgba(var(--secondary-color-rgb), 0.15),
-                        inset 0 0 15px rgba(0, 0, 0, 0.3);
-            border: 2px solid;
-            border-image-slice: 1;
-            border-image-source: linear-gradient(to left, var(--primary-color), var(--secondary-color));
-            max-width: min(90vw, 1100px);
-            width: 100%;
-            opacity: 0;
-            transform: translateY(40px);
-            animation: contentAppear 1s 0.5s cubic-bezier(0.215, 0.610, 0.355, 1) forwards;
-        }
-        
-        @keyframes contentAppear {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section {
-            margin-bottom: 40px;
-            opacity: 0;
-            animation: sectionFadeIn 0.8s ease-out forwards;
-        }
-        .section:nth-child(1) { animation-delay: 0.8s; }
-        .section:nth-child(2) { animation-delay: 1s; }
-        .section:nth-child(3) { animation-delay: 1.2s; }
-        .section:nth-child(4) { animation-delay: 1.4s; }
-        .section:last-child { margin-bottom: 0; }
-
-        @keyframes sectionFadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            color: var(--primary-color);
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            position: relative;
-            display: inline-block;
-            font-weight: 500;
-            text-shadow: 0 0 6px var(--primary-color);
-        }
-        .section-title::after {
-            content: '';
-            position: absolute;
-            inset-inline-end: 0;
-            bottom: 0;
-            width: 0;
-            height: 3px;
-            background: linear-gradient(to left, var(--primary-color), var(--secondary-color));
-            animation: titleUnderline 1.5s 1.5s ease-out forwards;
-        }
-        @keyframes titleUnderline {
-            to { width: 100%; }
-        }
-
-        .section p, .section ul {
-            font-size: 1.05rem;
-            color: var(--text-color);
-            margin-bottom: 18px;
-        }
-
-        .section ul {
-            list-style: none;
-            padding-inline-start: 0;
-        }
-        
-        .section ul li {
-            margin-bottom: 12px;
-            position: relative;
-            padding-inline-start: 30px;
-            display: flex;
-            align-items: center;
-        }
-        
-        .section ul li::before {
-            content: '';
-            position: absolute;
-            inset-inline-start: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 10px;
-            height: 10px;
-            background-color: var(--accent-color);
-            border-radius: 50%;
-            box-shadow: 0 0 8px var(--accent-color);
-            animation: pulseIcon 2s infinite ease-in-out;
-        }
-        @keyframes pulseIcon {
-            0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; }
-            50% { transform: translateY(-50%) scale(1.3); opacity: 0.7; }
-        }
-
-        .highlight {
-            color: var(--accent-color);
-            font-weight: 500;
-            text-shadow: 0 0 5px var(--accent-color);
-        }
-        .strong {
-            font-weight: 700;
-            color: var(--text-highlight);
-        }
-
-        .info-card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-top: 25px;
-            max-width: 100%;
-        }
-
-        .info-card {
-            background-color: var(--card-background);
-            padding: 25px;
-            border-radius: 15px;
-            border: 1px solid rgba(var(--primary-color-rgb), 0.2);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), inset 0 0 8px rgba(var(--primary-color-rgb), 0.1);
-            transition: transform 0.35s cubic-bezier(0.215, 0.610, 0.355, 1), box-shadow 0.35s cubic-bezier(0.215, 0.610, 0.355, 1);
-        }
-        .info-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(var(--primary-color-rgb), 0.2), 
-                        inset 0 0 12px rgba(var(--primary-color-rgb), 0.15);
-            border-color: rgba(var(--primary-color-rgb), 0.4);
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            color: var(--primary-color);
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            font-weight: 500;
-        }
-        .card-title svg {
-            width: 22px;
-            height: 22px;
-            margin-inline-start: 10px;
-            fill: var(--primary-color);
-            transition: transform 0.3s ease;
-        }
-        .info-card:hover .card-title svg {
-            transform: rotate(15deg) scale(1.1);
-        }
-        .card-text {
-            font-size: 0.98rem;
-            color: var(--text-muted);
-        }
-
-        .cta-button-container {
-            text-align: center;
-            margin-top: 35px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .cta-button {
-            position: relative;
-            display: inline-block;
-            padding: 14px 30px;
-            color: var(--primary-color);
-            text-decoration: none;
-            text-transform: uppercase;
-            font-weight: 700;
-            font-size: 1.25rem;
-            letter-spacing: 0.5px;
-            transition: 0.5s;
-            overflow: hidden;
-            border-radius: 10px;
-            will-change: transform;
-        }
-        .cta-button:hover {
-            background: var(--primary-color);
-            color: var(--background-dark);
-            box-shadow: 0 0 5px var(--primary-color),
-                        0 0 25px var(--primary-color),
-                        0 0 50px var(--primary-color),
-                        0 0 100px var(--primary-color);
-            transform: translateY(-4px);
-        }
-        .cta-button:nth-child(1) {
-            filter: hue-rotate(0deg);
-        }
-        .cta-button:nth-child(2) {
-            filter: hue-rotate(270deg);
-        }
-        .cta-button:nth-child(3) {
-            filter: hue-rotate(110deg);
-        }
-        .cta-button span {
-            position: absolute;
-            display: block;
-        }
-        .cta-button span:nth-child(1) {
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary-color));
-            animation: animate1 1s linear infinite;
-        }
-        @keyframes animate1 {
-            0% { left: -100%; }
-            50%, 100% { left: 100%; }
-        }
-        .cta-button span:nth-child(2) {
-            top: -100%;
-            right: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(180deg, transparent, var(--primary-color));
-            animation: animate2 1s linear infinite;
-            animation-delay: 0.25s;
-        }
-        @keyframes animate2 {
-            0% { top: -100%; }
-            50%, 100% { top: 100%; }
-        }
-        .cta-button span:nth-child(3) {
-            bottom: 0;
-            right: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(270deg, transparent, var(--primary-color));
-            animation: animate3 1s linear infinite;
-            animation-delay: 0.5s;
-        }
-        @keyframes animate3 {
-            0% { right: -100%; }
-            50%, 100% { right: 100%; }
-        }
-        .cta-button span:nth-child(4) {
-            bottom: -100%;
-            left: 0;
-            width: 2px;
-            height: 100%;
-            background: linear-gradient(360deg, transparent, var(--primary-color));
-            animation: animate4 1s linear infinite;
-            animation-delay: 0.75s;
-        }
-        @keyframes animate4 {
-            0% { bottom: -100%; }
-            50%, 100% { bottom: 100%; }
-        }
-        .cta-button:focus {
-            outline: 2px solid var(--primary-color);
-            outline-offset: 2px;
-        }
-
-        .footer-text {
-            margin-top: 50px;
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            z-index: 2;
-            opacity: 0;
-            animation: sectionFadeIn 1s 2s ease-out forwards;
-        }
-        .footer-text a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: text-shadow 0.3s ease;
-        }
-        .footer-text a:hover {
-            text-shadow: 0 0 5px var(--primary-color);
-        }
-
-        /* Optimized High-Tech Glitch Effect */
-        .glitch-text {
-            position: relative;
-            color: var(--text-highlight);
-            font-weight: 500;
-            text-shadow: 0 0 8px rgba(var(--primary-color-rgb), 0.6);
-            animation: glitchShake 2.5s infinite ease-in-out;
-            will-change: transform, text-shadow;
-        }
-        .glitch-text::before,
-        .glitch-text::after {
-            content: attr(data-text);
-            position: absolute;
-            top: 0;
-            inset-inline-end: 0;
-            width: 100%;
-            height: 100%;
-            background: var(--background-dark);
-        }
-        .glitch-text::before {
-            color: var(--glitch-color-1);
-            text-shadow: 2px 0 var(--glitch-color-3), 0 0 10px rgba(var(--primary-color-rgb), 0.5);
-            animation: glitchShift1 1.5s infinite linear alternate, glitchClip1 2s infinite steps(1);
-            inset-inline-end: 2px;
-        }
-        .glitch-text::after {
-            color: var(--glitch-color-2);
-            text-shadow: -2px 0 var(--accent-color), 0 0 10px rgba(var(--secondary-color-rgb), 0.5);
-            animation: glitchShift2 1.8s infinite linear alternate, glitchClip2 2.2s infinite steps(1);
-            inset-inline-end: -2px;
-        }
-        .custom-link {
-            color: #d22d90;
-            text-decoration: none;
-        }
-        
-        .custom-link:hover {
-            color: #ff8c42;
-            text-shadow: 0 0 5px #ff8c42;
-        }        
-        
-        @keyframes glitchShake {
-            0%, 100% { transform: translate(0, 0); }
-            10% { transform: translate(1px, -1px); }
-            20% { transform: translate(-1px, 1px); }
-            30% { transform: translate(0.5px, -0.5px); }
-            40% { transform: translate(-0.5px, 0.5px); }
-            50% { transform: translate(1px, 0); }
-            60% { transform: translate(-1px, -0.5px); }
-            70% { transform: translate(0.5px, 1px); }
-            80% { transform: translate(-0.5px, -1px); }
-            90% { transform: translate(0, 0.5px); }
-        }
-        @keyframes glitchShift1 {
-            0% { transform: translate(0, 0); }
-            40% { transform: translate(2px, 0); }
-            60% { transform: translate(-2px, 0); }
-            100% { transform: translate(0, 0); }
-        }
-        @keyframes glitchShift2 {
-            0% { transform: translate(0, 0); }
-            50% { transform: translate(-3px, 1px); }
-            75% { transform: translate(3px, -1px); }
-            100% { transform: translate(0, 0); }
-        }
-        @keyframes glitchClip1 {
-            0% { clip-path: inset(20% 0 60% 0); clip: rect(20%, 9999px, 60%, 0); }
-            20% { clip-path: inset(80% 0 10% 0); clip: rect(80%, 9999px, 10%, 0); }
-            40% { clip-path: inset(50% 0 20% 0); clip: rect(50%, 9999px, 20%, 0); }
-            60% { clip-path: inset(10% 0 70% 0); clip: rect(10%, 9999px, 70%, 0); }
-            80% { clip-path: inset(70% 0 15% 0); clip: rect(70%, 9999px, 15%, 0); }
-            100% { clip-path: inset(30% 0 50% 0); clip: rect(30%, 9999px, 50%, 0); }
-        }
-        @keyframes glitchClip2 {
-            0% { clip-path: inset(60% 0 20% 0); clip: rect(60%, 9999px, 20%, 0); }
-            25% { clip-path: inset(10% 0 80% 0); clip: rect(10%, 9999px, 80%, 0); }
-            50% { clip-path: inset(40% 0 30% 0); clip: rect(40%, 9999px, 30%, 0); }
-            75% { clip-path: inset(90% 0 5% 0); clip: rect(90%, 9999px, 5%, 0); }
-            100% { clip-path: inset(25% 0 65% 0); clip: rect(25%, 9999px, 65%, 0); }
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .page-wrapper { padding: 30px 15px; }
-            .logo-core { font-size: 3.2rem; }
-            .main-title { font-size: 2rem; }
-            .subtitle { font-size: 1rem; }
-            .content-container { padding: 25px; }
-            .section-title { font-size: 1.6rem; }
-            .section p, .section ul { font-size: 1rem; }
-            .info-card-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 480px) {
-            .logo-core { font-size: 2.8rem; }
-            .main-title { font-size: clamp(1.55rem, 7vw, 2.1rem); line-height: 1.5; }
-            .content-container { padding: 20px 16px; max-width: 100%; }
-            .section p, .section ul { font-size: .95rem; }
-            .info-card { padding: 20px; }
-            .cta-button { font-size: 1rem; padding: 12px 18px; }
-            .section ul li { align-items: flex-start; }
-            .section-title { font-size: 1.4rem; }
-            .card-title { font-size: 1.15rem; }
-        }
-        @media (min-width: 1200px) {
-            .info-card-grid {
-                grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
-                justify-content: center;
-            }
-        }
-
-        /* Accessibility: Reduce motion for users who prefer it */
-        @media (prefers-reduced-motion: reduce) {
-            .background-grid, .scanline-overlay, .logo-core, .main-title, .section, .content-container, .section-title::after {
-                animation: none !important;
-                transition: none !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RemoteVM؛ مجموعه‌ای از ابزارهای ارتباط تصویری، پخش زنده و همکاری آنلاین. با سرویس‌های Live، Room و ابزارهای مکمل آشنا شوید.">
+<meta name="keywords" content="RemoteVM, پخش زنده, لایو استریم, تماس تصویری, جلسه آنلاین, WebRTC">
+<meta name="author" content="RemoteVM Team">
+<meta name="theme-color" content="#05080f">
+<link rel="canonical" href="https://about.remotevm.ir/">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="RemoteVM">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RemoteVM | ارتباط تصویری، بدون مرز">
+<meta property="og:description" content="با اکوسیستم RemoteVM برای پخش زنده، تماس تصویری و همکاری آنلاین آشنا شوید.">
+<meta property="og:url" content="https://about.remotevm.ir/">
+<meta property="og:image" content="https://about.remotevm.ir/assets/images/og-cover.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>RemoteVM | ارتباط تصویری، بدون مرز</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/npm/vazirmatn@33.0.0/dist/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{color-scheme:dark;--bg:#05080f;--panel:#0a1220;--panel2:#0d1929;--cyan:#00e1ff;--pink:#ff42d0;--mint:#00efad;--text:#eaf5ff;--muted:#9db0c6;--line:rgba(0,225,255,.18);--font:'Vazirmatn',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.85;overflow-x:hidden}a{color:inherit}.ambient{position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,rgba(0,225,255,.12),transparent 34%),radial-gradient(ellipse at 14% 44%,rgba(255,66,208,.08),transparent 32%),linear-gradient(rgba(0,225,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,225,255,.035) 1px,transparent 1px);background-size:auto,auto,42px 42px,42px 42px}.ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.13) 50%);background-size:100% 4px;opacity:.22}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}.site-header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:rgba(5,8,15,.82);backdrop-filter:blur(18px)}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:1.3rem;font-weight:900;letter-spacing:.5px}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(0,225,255,.55);border-radius:13px;color:var(--cyan);font-size:1.12rem;box-shadow:0 0 22px rgba(0,225,255,.12),inset 0 0 16px rgba(0,225,255,.08)}.brand b{color:var(--cyan)}.nav-links{display:flex;align-items:center;gap:25px}.nav-links a{font-size:.9rem;color:var(--muted);text-decoration:none;transition:color .2s}.nav-links a:hover,.nav-links a:focus-visible{color:var(--cyan)}.nav-cta,.button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:11px 20px;border:1px solid rgba(0,225,255,.55);border-radius:10px;color:#031017;background:var(--cyan);font-weight:800;text-decoration:none;box-shadow:0 0 24px rgba(0,225,255,.15);transition:transform .2s,box-shadow .2s}.nav-cta:hover,.button:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,225,255,.3)}.button.secondary{background:rgba(9,20,34,.75);color:var(--text);border-color:rgba(255,66,208,.5);box-shadow:none}
+.hero{position:relative;min-height:650px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:42px;padding:82px 0 94px}.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border:1px solid rgba(0,239,173,.28);border-radius:99px;color:var(--mint);background:rgba(0,239,173,.06);font-size:.8rem;letter-spacing:.3px}.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}h1{font-size:clamp(2.5rem,5.3vw,4.65rem);line-height:1.35;letter-spacing:-1.8px;margin:22px 0 16px;font-weight:900}.hero h1 .gradient{background:linear-gradient(100deg,var(--cyan),#9beaff 52%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}.hero-copy{max-width:590px;color:var(--muted);font-size:1.08rem;margin:0 0 28px}.hero-actions{display:flex;flex-wrap:wrap;gap:13px}.hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:34px;color:#8096ad;font-size:.82rem}.hero-meta strong{display:block;color:var(--text);font-size:1rem}.hero-visual{min-height:430px;position:relative;display:grid;place-items:center;isolation:isolate}.visual-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(0,225,255,.12);filter:blur(65px);z-index:-1}.visual-frame{width:min(100%,470px);aspect-ratio:1.08;position:relative;border:1px solid rgba(0,225,255,.35);border-radius:28px;background:linear-gradient(145deg,rgba(13,30,49,.92),rgba(6,12,23,.86));box-shadow:0 25px 80px rgba(0,0,0,.4),inset 0 0 50px rgba(0,225,255,.045);overflow:hidden}.visual-frame:before,.visual-frame:after{content:"";position:absolute;width:90px;height:90px;border-color:var(--cyan);opacity:.8}.visual-frame:before{top:16px;right:16px;border-top:1px solid;border-right:1px solid}.visual-frame:after{bottom:16px;left:16px;border-bottom:1px solid;border-left:1px solid}.visual-top{display:flex;justify-content:space-between;padding:22px 25px;color:#88a5bb;font:11px/1.5 ui-monospace,monospace;letter-spacing:1px}.visual-core{position:absolute;inset:20% 13%;display:grid;place-items:center}.orbit{position:absolute;width:75%;aspect-ratio:1;border:1px solid rgba(0,225,255,.25);border-radius:50%;transform:rotate(-25deg) scaleY(.52)}.orbit.two{width:94%;border-color:rgba(255,66,208,.23);transform:rotate(55deg) scaleY(.52)}.core-logo{width:116px;height:116px;display:grid;place-items:center;border-radius:30px;border:1px solid rgba(0,225,255,.65);background:linear-gradient(145deg,#102a3c,#07111d);color:var(--cyan);font-size:2.5rem;font-weight:900;box-shadow:0 0 42px rgba(0,225,255,.22),inset 0 0 25px rgba(0,225,255,.08)}.node{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 18px var(--cyan)}.node.n1{top:10%;right:24%}.node.n2{bottom:13%;left:18%;background:var(--pink);box-shadow:0 0 18px var(--pink)}.node.n3{bottom:7%;right:28%;width:7px;height:7px;background:var(--mint);box-shadow:0 0 16px var(--mint)}.visual-label{position:absolute;bottom:23px;right:25px;left:25px;display:flex;justify-content:space-between;gap:12px;color:#91a9bd;font:10px ui-monospace,monospace;letter-spacing:1px}.signal{display:inline-flex;align-items:center;gap:7px;color:var(--mint)}
+.section{padding:76px 0;border-top:1px solid rgba(157,176,198,.1)}.section-head{max-width:720px;margin:0 auto 38px;text-align:center}.kicker{color:var(--cyan);font-size:.78rem;letter-spacing:2px;font-weight:800}.section h2{font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.45;margin:8px 0 12px;color:var(--text)}.section-head p,.section-intro{color:var(--muted);margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature-card,.service-card{position:relative;padding:25px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(13,25,41,.88),rgba(7,13,23,.94));transition:transform .25s,border-color .25s,box-shadow .25s}.feature-card:hover,.service-card:hover{transform:translateY(-5px);border-color:rgba(0,225,255,.5);box-shadow:0 14px 35px rgba(0,0,0,.22)}.card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--cyan);background:rgba(0,225,255,.08);border:1px solid rgba(0,225,255,.22);font-size:1.2rem}.feature-card h3,.service-card h3{margin:15px 0 7px;font-size:1.12rem;color:#f3f9ff}.feature-card p,.service-card p{margin:0;color:var(--muted);font-size:.92rem}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.service-card{padding:27px}.service-card h3{color:var(--cyan)}.service-card a{display:inline-flex;margin-top:18px;color:var(--mint);text-decoration:none;font-weight:700;font-size:.9rem}.service-card a:hover{color:var(--cyan)}.service-tag{font:10px ui-monospace,monospace;color:#7590a8;letter-spacing:1px}.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.about-panel{padding:30px;border-radius:18px;border:1px solid rgba(255,66,208,.22);background:linear-gradient(140deg,rgba(255,66,208,.07),rgba(0,225,255,.04))}.about-panel p{color:var(--muted);margin:0 0 14px}.check-list{list-style:none;padding:0;margin:20px 0 0}.check-list li{position:relative;padding:7px 25px 7px 0;color:#c6d5e4}.check-list li:before{content:"";position:absolute;right:0;top:18px;width:8px;height:8px;border-radius:2px;background:var(--mint);box-shadow:0 0 10px var(--mint)}.start-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:steps}.step{padding:22px;border-top:1px solid rgba(0,225,255,.4);background:rgba(10,18,32,.6)}.step:before{counter-increment:steps;content:"0" counter(steps);font:700 1.3rem ui-monospace,monospace;color:var(--cyan)}.step h3{margin:8px 0;color:var(--text)}.step p{margin:0;color:var(--muted);font-size:.9rem}.final-cta{margin:40px 0 80px;padding:45px 25px;text-align:center;border:1px solid rgba(0,225,255,.3);border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(0,225,255,.12),transparent 60%),#08111e}.final-cta h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 8px}.final-cta p{color:var(--muted);margin:0 0 22px}.footer{border-top:1px solid var(--line);padding:28px 0 34px;color:#8499ad;font-size:.85rem}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer a{color:var(--cyan);text-decoration:none}.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@media(max-width:850px){.nav-links{gap:13px}.hero{grid-template-columns:1fr;min-height:auto;padding:65px 0 70px}.hero-copy{max-width:680px}.hero-visual{min-height:360px}.feature-grid{grid-template-columns:repeat(2,1fr)}.about-layout{grid-template-columns:1fr}.start-steps{grid-template-columns:1fr}.section{padding:60px 0}}
+@media(max-width:600px){.container{width:min(100% - 30px,1160px)}.nav{min-height:66px}.nav-links{display:none}.nav-cta{padding:8px 12px;font-size:.8rem}.brand{font-size:1.15rem}.brand-mark{width:37px;height:37px}.hero{padding:52px 0 55px;gap:15px}.hero h1{font-size:clamp(2.25rem,11vw,3.2rem)}.hero-copy{font-size:.98rem}.hero-meta{gap:16px}.hero-visual{min-height:300px}.visual-frame{max-width:360px}.feature-grid,.service-grid{grid-template-columns:1fr}.section{padding:52px 0}.feature-card,.service-card{padding:21px}.final-cta{padding:34px 18px;margin-bottom:55px}.footer-inner{flex-direction:column;text-align:center}.footer-links{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
 </head>
 <body>
-    <div class="page-wrapper">
-        <div class="background-effects">
-            <div class="background-grid"></div>
-            <div class="scanline-overlay"></div>
-        </div>
-
-        <header class="header-section">
-            <div class="logo-core">
-                <span>R.</span>V.M
-            </div>
-            <h1 class="main-title" data-text="به RemoteVM خوش آمدید">به RemoteVM خوش آمدید</h1>
-            <p class="subtitle">پلتفرم نهایی شما برای لایو استریم با کیفیت سینمایی و تماس‌های تصویری بدون مرز</p>
-        </header>
-
-        <main class="content-container">
-            <section class="section" id="about-platform" aria-labelledby="about-platform-title">
-                <h2 class="section-title" id="about-platform-title">درباره پلتفرم RemoteVM</h2>
-                <p>
-                    در <span class="strong">RemoteVM</span>، با تمرکز بر ارائه <span class="highlight">لایو استریم فوق‌العاده سریع</span> و <span class="highlight">تماس‌های تصویری با وضوح بالا</span>، پلتفرمی ساخته‌ایم که مرزهای جغرافیایی و محدودیت‌های فنی را از میان برمی‌دارد. هدف ما توانمندسازی شما برای اشتراک‌گذاری لحظات، دانش و همکاری‌ها با بالاترین کیفیت ممکن است.
-                </p>
-                <p>
-                    چه یک استریمر حرفه‌ای باشید، چه به دنبال برگزاری وبینارهای تعاملی، یا صرفاً خواهان ارتباطی بی‌نقص با عزیزانتان، RemoteVM ابزارهای لازم را در اختیار شما قرار می‌دهد.
-                </p>
-            </section>
-
-            <section class="section" id="live-streaming" aria-labelledby="live-streaming-title">
-                <h2 class="section-title" id="live-streaming-title">لایو استریم با کیفیت بی‌نظیر</h2>
-                <p>
-                    کیفیت استریم شما، اعتبار شماست. ما این را درک می‌کنیم و به همین دلیل، زیرساختی را فراهم کرده‌ایم که <span class="strong">پایداری و وضوح تصویر</span> را در اولویت قرار می‌دهد:
-                </p>
-                <ul>
-                    <li><span class="strong">رزولوشن بالا، متناسب با سرویس و اتصال:</span> کیفیت نهایی تصویر به محصول، دستگاه و شرایط شبکه بستگی دارد.</li>
-                    <li><span class="strong">تأخیر بهینه:</span> تجربه بلادرنگ با تأثیرپذیری از شرایط شبکه و مسیر اتصال.</li>
-                    <li><span class="strong">شبکه توزیع محتوای جهانی (CDN):</span> دسترسی سریع و پایدار برای بینندگان شما در هر کجای دنیا.</li>
-                    <li><span class="strong">سازگاری با نرم‌افزارهای محبوب:</span> اتصال آسان به OBS، XSplit و سایر ابزارهای استریمینگ.</li>
-                </ul>
-                <p class="glitch-text" data-text="با RemoteVM، هر پیکسل داستان شما را روایت می‌کند.">
-                    با RemoteVM، هر پیکسل داستان شما را روایت می‌کند.
-                </p>
-            </section>
-
-            <section class="section" id="video-calls" aria-labelledby="video-calls-title">
-                <h2 class="section-title" id="video-calls-title">تماس‌های تصویری شفاف و امن</h2>
-                <p>
-                    ارتباط چهره به چهره، حتی از راه دور. پلتفرم تماس تصویری ما برای جلسات کاری، آموزش آنلاین، و ارتباطات شخصی بهینه‌سازی شده است:
-                </p>
-                <div class="info-card-grid">
-                    <div class="info-card">
-                        <h3 class="card-title">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5-0-2.24-5 5-5zm0-8c-1.66 0-3 1.34-3 3s1.34-3 3-3-1.34-3-3-3z"/></svg>
-                            وضوح HD و صدای شفاف
-                        </h3>
-                        <p class="card-text">تجربه دیداری و شنیداری بی‌نقص، گویی در یک اتاق هستید.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3 class="card-title">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                            امنیت و حریم خصوصی
-                        </h3>
-                        <p class="card-text">استفاده از سازوکارهای رمزنگاری ارتباط برای محافظت از داده‌های در حال انتقال؛ جزئیات امنیت به معماری و مسیر اتصال وابسته است.</p>
-                    </div>
-                    <div class="info-card">
-                        <h3 class="card-title">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 10h2v2H6zm0 4h2v2H6zm4-4h8v2h-8zm0 4h8v2h-8z"/></svg>
-                            ابزارهای همکاری
-                        </h3>
-                        <p class="card-text">اشتراک‌گذاری صفحه، چت متنی، و ابزارهای همکاری گروهی.</p>
-                    </div>
-                </div>
-            </section>
-            
-            <section class="section" id="getting-started" aria-labelledby="getting-started-title">
-                <h2 class="section-title" id="getting-started-title">شروع به کار در چند دقیقه</h2>
-                <p>پیوستن به جامعه RemoteVM و استفاده از خدمات ما آسان است:</p>
-                <ol style="padding-inline-start: 0;">
-                    <li style="margin-bottom:10px; padding-inline-start:25px;">
-                        <strong class="highlight">وارد سایت RemoteVM بشید:</strong> <a href="https://Live.RemoteVM.ir" class="custom-link">Live.RemoteVM.ir</a>
-                    </li>
-                    <li style="margin-bottom:10px; padding-inline-start:25px;">
-                        <strong class="highlight">پلن خود را انتخاب کنید:</strong> از میان پلن‌های متنوع، گزینه‌ای که با نیازهای شما همخوانی دارد، انتخاب نمایید.
-                    </li>
-                    <li style="margin-bottom:10px; padding-inline-start:25px;">
-                        <strong class="highlight">پیکربندی و اتصال:</strong> تنظیمات اولیه را انجام دهید و اولین استریم یا تماس خود را برقرار کنید!
-                    </li>
-                </ol>
-                <p>برای راهنمایی‌های جامع‌تر، به بخش <a href="/docs" class="highlight">مستندات فنی</a> ما مراجعه کنید.</p>
-            </section>
-
-<section class="section" id="remotevm-ecosystem" aria-labelledby="remotevm-ecosystem-title"><h2 class="section-title" id="remotevm-ecosystem-title">اکوسیستم RemoteVM؛ ابزارهای مکمل برای ارتباط تصویری</h2><p>RemoteVM تنها به یک ابزار محدود نیست. سرویس‌های زیر برای سناریوهای مختلف پخش زنده، جلسه آنلاین، ساخت لینک و دریافت راهنمایی در کنار یکدیگر قرار گرفته‌اند:</p><div class="info-card-grid"><div class="info-card"><h3 class="card-title">Live.RemoteVM</h3><p class="card-text">پخش زنده و ارسال یا مشاهده تصویر از طریق مرورگر؛ مناسب استریم و ارتباط تصویری بلادرنگ.</p><p><a class="custom-link" href="https://live.remotevm.ir/" target="_blank" rel="noopener noreferrer">ورود به Live.RemoteVM ↗</a></p></div><div class="info-card"><h3 class="card-title">Room.RemoteVM</h3><p class="card-text">ساخت اتاق برای تماس تصویری و گفتگوهای گروهی و جلسات آنلاین.</p><p><a class="custom-link" href="https://room.remotevm.ir/" target="_blank" rel="noopener noreferrer">ورود به Room.RemoteVM ↗</a></p></div><div class="info-card"><h3 class="card-title">Link Generator</h3><p class="card-text">ساخت لینک‌های سفارشی Live.RemoteVM و تنظیم گزینه‌های موردنیاز بدون واردکردن دستی پارامترها.</p><p><a class="custom-link" href="https://linkgen.remotevm.ir/" target="_blank" rel="noopener noreferrer">ساخت لینک ↗</a></p></div><div class="info-card"><h3 class="card-title">RemoteVM Support</h3><p class="card-text">دریافت راهنمایی درباره سرویس‌ها و ارتباط با پشتیبانی در صورت نیاز.</p><p><a class="custom-link" href="https://support.remotevm.ir/" target="_blank" rel="noopener noreferrer">دریافت پشتیبانی ↗</a></p></div></div></section>
-            <div class="cta-button-container">
-                <a href="https://remotevm.ir" class="cta-button" target="_blank" rel="noopener noreferrer">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                     انتقال تصویر سریع 
-                </a>
-                <a href="https://room.remotevm.ir" class="cta-button" target="_blank" rel="noopener noreferrer">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    ساخت اتاق کنفرانس
-                </a>
-            </div>
-        </main>
-
-        <footer class="footer-text">
-            <p>© ۱۴۰۲ - ۱۴۰۵ تمامی حقوق برای <a href="/" class="glitch-text" data-text="RemoteVM.ir">RemoteVM.ir</a> محفوظ است.</p>
-        </footer>
-    </div>
-    <script>
-        // Optimize glitch animations with IntersectionObserver
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    entry.target.classList.toggle('visible', entry.isIntersecting);
-                });
-            });
-            const animatedElements = document.querySelectorAll('.background-grid, .scanline-overlay, .glitch-text');
-            animatedElements.forEach(element => observer.observe(element));
-        }
-
-        // Typing animation for main title with progressive enhancement
-        const mainTitleElement = document.querySelector('.main-title');
-        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (mainTitleElement && !prefersReducedMotion) {
-            const originalTitleText = mainTitleElement.dataset.text || mainTitleElement.textContent;
-            mainTitleElement.textContent = '';
-            let charIndex = 0;
-
-            function typeMainTitle() {
-                if (charIndex < originalTitleText.length) {
-                    mainTitleElement.textContent += originalTitleText.charAt(charIndex);
-                    charIndex++;
-                    requestAnimationFrame(() => setTimeout(typeMainTitle, 100));
-                }
-            }
-            setTimeout(typeMainTitle, 1200);
-        }
-    </script>
-    <!--Start of Tawk.to Script-->
-    <script type="text/javascript">
-    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-    (function(){
-    var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-    s1.async=true;
-    s1.src='https://embed.tawk.to/686eb59fbb70201915fe135b/default';
-    s1.charset='UTF-8';
-    s1.setAttribute('crossorigin','*');
-    s0.parentNode.insertBefore(s1,s0);
-    })();
-    </script>
-    <!--End of Tawk.to Script-->
-                                                  
+<div class="ambient" aria-hidden="true"></div>
+<header class="site-header">
+ <nav class="nav container" aria-label="ناوبری اصلی">
+  <a class="brand" href="/" aria-label="RemoteVM، صفحه اصلی"><span class="brand-mark">R<span style="color:var(--pink)">.</span></span><span>REMOTE<b>VM</b></span></a>
+  <div class="nav-links"><a href="#about-platform">درباره ما</a><a href="#services">سرویس‌ها</a><a href="#capabilities">قابلیت‌ها</a><a href="/docs/">مستندات</a></div>
+  <a class="nav-cta" href="https://remotevm.ir/" target="_blank" rel="noopener noreferrer">ورود به RemoteVM <span aria-hidden="true">↗</span></a>
+ </nav>
+</header>
+<main>
+<section class="hero container" aria-labelledby="hero-title">
+ <div class="hero-copy-wrap">
+  <span class="eyebrow"><span class="pulse"></span> اکوسیستم ارتباط تصویری و پخش زنده</span>
+  <h1 id="hero-title">ارتباطات تصویری،<br><span class="gradient">بدون مرز.</span></h1>
+  <p class="hero-copy">RemoteVM مجموعه‌ای از ابزارهای آنلاین برای پخش زنده، تماس تصویری و همکاری از راه دور است؛ تجربه‌ای ساده برای ساختن ارتباطی روان‌تر، در هر جایی که هستید.</p>
+  <div class="hero-actions"><a class="button" href="https://live.remotevm.ir/" target="_blank" rel="noopener noreferrer">شروع پخش زنده <span aria-hidden="true">↗</span></a><a class="button secondary" href="#services">کاوش سرویس‌ها <span aria-hidden="true">⌄</span></a></div>
+  <div class="hero-meta"><span><strong>LIVE / WEB</strong>پخش و ارتباط در مرورگر</span><span><strong>CONNECTED</strong>ابزارهای مکمل یکپارچه</span><span><strong>BUILT FOR YOU</strong>ساده و قابل دسترس</span></div>
+ </div>
+ <div class="hero-visual" aria-label="تصویر انتزاعی شبکه ارتباطی RemoteVM">
+  <div class="visual-glow"></div><div class="visual-frame">
+   <div class="visual-top"><span>REMOTEVM / NETWORK</span><span>SYS.ONLINE</span></div>
+   <div class="visual-core"><div class="orbit"></div><div class="orbit two"></div><div class="core-logo">R<span style="color:var(--pink)">.</span>VM</div><i class="node n1"></i><i class="node n2"></i><i class="node n3"></i></div>
+   <div class="visual-label"><span>REAL-TIME CONNECTION</span><span class="signal"><span class="pulse"></span> READY</span></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="about-platform">
+ <div class="container about-layout">
+  <div><span class="kicker">01 / WHO WE ARE</span><h2>فناوری برای ارتباطی<br>نزدیک‌تر و ساده‌تر</h2><p class="section-intro">در RemoteVM تلاش می‌کنیم ابزارهای ارتباط تصویری و پخش زنده را در دسترس‌تر کنیم. از یک استریم ساده تا جلسه‌ای چندنفره، هدف ما فراهم‌کردن تجربه‌ای روشن، کاربردی و قابل اتکاست.</p></div>
+  <div class="about-panel"><p>ما روی تجربه‌ای تمرکز می‌کنیم که پیچیدگی‌های فنی را تا حد امکان از مسیر کاربر کنار بزند؛ تا بتوانید به‌جای درگیرشدن با تنظیمات، روی محتوا و گفت‌وگو تمرکز کنید.</p><ul class="check-list"><li>دسترسی از طریق مرورگر و ابزارهای وب</li><li>راهکارهایی برای پخش زنده و تماس تصویری</li><li>ابزارهای مکمل برای ساخت لینک و پشتیبانی</li></ul></div>
+ </div>
+</section>
+<section class="section" id="services">
+ <div class="container"><div class="section-head"><span class="kicker">02 / OUR ECOSYSTEM</span><h2>یک اکوسیستم؛ چند مسیر ارتباطی</h2><p>سرویس‌های RemoteVM برای سناریوهای مختلف پخش، جلسه، ساخت لینک و دریافت راهنمایی در کنار هم قرار گرفته‌اند.</p></div>
+ <div class="service-grid">
+  <article class="service-card"><span class="service-tag">01 — LIVE STREAMING</span><h3>Live.RemoteVM</h3><p>ارسال و مشاهده تصویر از طریق مرورگر؛ مناسب پخش زنده و ارتباط تصویری بلادرنگ.</p><a href="https://live.remotevm.ir/" target="_blank" rel="noopener noreferrer">ورود به Live.RemoteVM ↗</a></article>
+  <article class="service-card"><span class="service-tag">02 — VIDEO ROOMS</span><h3>Room.RemoteVM</h3><p>ساخت اتاق برای تماس تصویری، گفت‌وگوهای گروهی و برگزاری جلسه آنلاین.</p><a href="https://room.remotevm.ir/" target="_blank" rel="noopener noreferrer">ورود به Room.RemoteVM ↗</a></article>
+  <article class="service-card"><span class="service-tag">03 — LINK BUILDER</span><h3>Link Generator</h3><p>ساخت لینک‌های سفارشی Live.RemoteVM و تنظیم گزینه‌ها بدون واردکردن دستی پارامترها.</p><a href="https://linkgen.remotevm.ir/" target="_blank" rel="noopener noreferrer">ساخت لینک اختصاصی ↗</a></article>
+  <article class="service-card"><span class="service-tag">04 — CUSTOMER CARE</span><h3>RemoteVM Support</h3><p>دریافت راهنمایی درباره سرویس‌ها و ارتباط با تیم پشتیبانی در صورت نیاز.</p><a href="https://support.remotevm.ir/" target="_blank" rel="noopener noreferrer">دریافت پشتیبانی ↗</a></article>
+ </div></div>
+</section>
+<section class="section" id="capabilities">
+ <div class="container"><div class="section-head"><span class="kicker">03 / CAPABILITIES</span><h2>ابزارهایی برای جریان کار شما</h2><p>قابلیت‌ها با توجه به سرویس، دستگاه و شرایط شبکه در دسترس هستند.</p></div>
+ <div class="feature-grid">
+  <article class="feature-card"><span class="card-icon">◉</span><h3>پخش زنده در مرورگر</h3><p>راه‌اندازی جریان تصویری و مشاهده محتوا با ابزارهای تحت وب.</p></article>
+  <article class="feature-card"><span class="card-icon">⌁</span><h3>ارتباط بلادرنگ</h3><p>ارتباط تصویری با تأخیر وابسته به کیفیت شبکه و مسیر اتصال.</p></article>
+  <article class="feature-card"><span class="card-icon">▣</span><h3>ابزارهای همکاری</h3><p>سناریوهایی مانند اشتراک‌گذاری صفحه و تعامل گروهی در سرویس‌های پشتیبانی‌شده.</p></article>
+  <article class="feature-card"><span class="card-icon">◇</span><h3>تنظیمات انعطاف‌پذیر</h3><p>پارامترهای قابل تنظیم برای کنترل تجربه اتصال و پخش.</p></article>
+  <article class="feature-card"><span class="card-icon">⌘</span><h3>سازگاری با ابزارهای استریم</h3><p>امکان استفاده در گردش‌کارهای استریم با ابزارهایی مانند OBS، بر اساس قابلیت سرویس.</p></article>
+  <article class="feature-card"><span class="card-icon">⛨</span><h3>ارتباط امن‌تر</h3><p>استفاده از سازوکارهای رمزنگاری ارتباط؛ سطح حفاظت به معماری و مسیر اتصال وابسته است.</p></article>
+ </div></div>
+</section>
+<section class="section" id="getting-started">
+ <div class="container"><div class="section-head"><span class="kicker">04 / GET STARTED</span><h2>از ایده تا ارتباط، در چند قدم</h2><p>برای شروع، سرویس متناسب با نیازتان را انتخاب کنید.</p></div>
+ <div class="start-steps"><article class="step"><h3>سرویس را انتخاب کنید</h3><p>برای پخش زنده به Live و برای جلسه تصویری به Room بروید.</p></article><article class="step"><h3>اتاق یا جریان خود را بسازید</h3><p>تنظیمات موردنیاز را انجام دهید و لینک اختصاصی خود را آماده کنید.</p></article><article class="step"><h3>دعوت کنید و متصل شوید</h3><p>لینک را با مخاطبان به اشتراک بگذارید و ارتباط را آغاز کنید.</p></article></div>
+ <div style="text-align:center;margin-top:30px"><a class="button secondary" href="/docs/">مطالعه مستندات فنی ↗</a></div></div>
+</section>
+<section class="container final-cta"><span class="kicker">YOUR NEXT CONNECTION STARTS HERE</span><h2>آماده‌اید ارتباط بعدی را بسازید؟</h2><p>با سرویس‌های RemoteVM شروع کنید و ابزار مناسب جریان کاری خود را بیابید.</p><a class="button" href="https://remotevm.ir/" target="_blank" rel="noopener noreferrer">ورود به RemoteVM ↗</a></section>
+</main>
+<footer class="footer"><div class="container footer-inner"><p>© <span id="year">۱۴۰۵</span> تمامی حقوق برای <a href="https://remotevm.ir/">RemoteVM.ir</a> محفوظ است.</p><div class="footer-links"><a href="https://remotevm.ir/">وب‌سایت اصلی</a><a href="/docs/">مستندات</a><a href="https://support.remotevm.ir/">پشتیبانی</a></div></div></footer>
+<script>
+document.getElementById('year').textContent = new Intl.DateTimeFormat('fa-IR', {year:'numeric'}).format(new Date());
+</script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/686eb59fbb70201915fe135b/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
