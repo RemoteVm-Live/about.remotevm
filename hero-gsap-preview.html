@@ -58,7 +58,7 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
 <svg viewBox="0 0 640 600" role="img" aria-label="شبکه اتصال هم‌زمان چند نقطه">
 <defs><radialGradient id="conferenceHubGlow" gradientUnits="userSpaceOnUse" cx="320" cy="300" r="116"><stop offset="0" stop-color="#62e9df" stop-opacity=".22"/><stop offset=".48" stop-color="#287f91" stop-opacity=".09"/><stop offset="1" stop-color="#287f91" stop-opacity="0"/></radialGradient><linearGradient id="conferenceBeam" gradientUnits="userSpaceOnUse" x1="126" y1="192" x2="520" y2="210"><stop stop-color="#9d8cff" stop-opacity="0"/><stop offset=".5" stop-color="#62f2e6" stop-opacity=".95"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></linearGradient></defs>
 <g class="network-grid"><circle class="gridwire" cx="320" cy="300" r="240"/><circle class="gridwire" cx="320" cy="300" r="185"/><path class="gridwire" d="M80 300h480M320 60v480M150 130l340 340M490 130L150 470"/></g>
-<g class="network-routes"><path class="wire route" d="M320 300Q160 105 126 192"/><path class="wire route violet" d="M320 300Q460 90 520 210"/><path class="wire route" d="M320 300Q135 420 170 455"/><path class="wire route violet" d="M320 300Q480 455 490 430"/><path class="wire route" d="M126 192Q300 30 520 210"/><path class="wire route violet" d="M170 455Q350 560 490 430"/></g>
+<g class="network-routes"><path class="wire route" d="M320 300L126 192"/><path class="wire route violet" d="M320 300L520 210"/><path class="wire route" d="M320 300L170 455"/><path class="wire route violet" d="M320 300L490 430"/><path class="wire route" d="M126 192L520 210"/><path class="wire route violet" d="M170 455L490 430"/></g>
 <circle cx="320" cy="300" r="115" fill="url(#conferenceHubGlow)"/><circle class="hub" cx="320" cy="300" r="58" fill="none" stroke="#8cf5e7" stroke-width="1.4"/><circle class="hub-inner" cx="320" cy="300" r="33" fill="#59dce51a" stroke="#8cf5e766"/>
 <g class="hub-glyph" fill="none" stroke="#b5fff4" stroke-width="2"><path d="M301 300h38M320 281v38"/><circle cx="320" cy="300" r="11"/></g>
 <g class="endpoint"><circle class="node" cx="126" cy="192" r="11"/><circle class="node-v" cx="520" cy="210" r="11"/><circle class="node" cx="170" cy="455" r="11"/><circle class="node-v" cx="490" cy="430" r="11"/></g>
@@ -83,7 +83,7 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
 <div class="scene-art">
 <svg viewBox="0 0 640 600" role="img" aria-label="شبکه جهانی و مسیرهای توزیع">
 <defs><radialGradient id="globalGlobeGlow" gradientUnits="userSpaceOnUse" cx="320" cy="300" r="230"><stop offset="0" stop-color="#173b4a" stop-opacity=".16"/><stop offset=".68" stop-color="#102b3a" stop-opacity=".07"/><stop offset="1" stop-color="#102b3a" stop-opacity="0"/></radialGradient><linearGradient id="globalBeamGradient" gradientUnits="userSpaceOnUse" x1="135" y1="245" x2="510" y2="240"><stop stop-color="#9d8cff" stop-opacity="0"/><stop offset=".5" stop-color="#62f2e6" stop-opacity=".95"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></linearGradient></defs><g class="globe-lines"><circle cx="320" cy="300" r="225" fill="url(#globalGlobeGlow)" stroke="#6fdde633"/><ellipse class="orbit" cx="320" cy="300" rx="225" ry="90"/><ellipse class="orbit" cx="320" cy="300" rx="95" ry="225"/><ellipse class="orbit" cx="320" cy="300" rx="180" ry="225" transform="rotate(55 320 300)"/><ellipse class="orbit" cx="320" cy="300" rx="180" ry="225" transform="rotate(-55 320 300)"/></g>
-<g class="world-routes"><path class="wire route" d="M135 245Q230 100 320 300T510 240"/><path class="wire route violet" d="M135 245Q260 490 480 405"/><path class="wire route" d="M320 75Q385 250 480 405"/><path class="wire route violet" d="M320 300Q250 140 320 75"/></g>
+<g class="world-routes"><path class="wire route" d="M135 245L320 300L510 240"/><path class="wire route violet" d="M135 245L480 405"/><path class="wire route" d="M320 75L480 405"/><path class="wire route violet" d="M320 300L320 75"/></g>
 <g class="world-nodes"><circle class="node" cx="135" cy="245" r="10"/><circle class="node-v" cx="320" cy="75" r="10"/><circle class="node" cx="510" cy="240" r="10"/><circle class="node-v" cx="480" cy="405" r="10"/><circle class="node" cx="320" cy="300" r="13"/></g>
 <g class="world-pulses"><circle class="pulse-ring" cx="135" cy="245" r="20"/><circle class="pulse-ring" cx="320" cy="75" r="20"/><circle class="pulse-ring" cx="510" cy="240" r="20"/><circle class="pulse-ring" cx="480" cy="405" r="20"/></g>
 <path class="beam global-beam" stroke="url(#globalBeamGradient)" d="M135 245Q320 20 510 240"/>
@@ -127,10 +127,10 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
      ambient.to(scene.querySelectorAll('.endpoint .node,.endpoint .node-v'),{scale:1.45,transformOrigin:'50% 50%',duration:.8,stagger:.32,yoyo:true,repeat:1,ease:'sine.inOut'},0);
    }else if(current===3){
      // Global delivery: slow globe rotation, expanding edge rings and moving signal dash.
-     ambient.to(scene.querySelector('.globe-lines'),{rotation:360,transformOrigin:'50% 50%',duration:54},0);
+     ambient.to(scene.querySelector('.globe-lines'),{scale:1.025,transformOrigin:'50% 50%',duration:8,yoyo:true,repeat:1,ease:'sine.inOut'},0);
      ambient.to(scene.querySelectorAll('.world-pulses circle'),{attr:{r:34},opacity:.06,duration:2,stagger:.38,yoyo:true,repeat:1,ease:'sine.inOut'},0);
      ambient.to(scene.querySelectorAll('.world-nodes .node,.world-nodes .node-v'),{scale:1.35,transformOrigin:'50% 50%',duration:.9,stagger:.28,yoyo:true,repeat:1,ease:'sine.inOut'},0);
-     ambient.to(scene.querySelector('.global-beam'),{strokeDashoffset:-180,duration:3},0);
+     ambient.to(scene.querySelector('.global-beam'),{opacity:.28,duration:1.5,yoyo:true,repeat:1,ease:'sine.inOut'},0);
    }else{
      scene.querySelectorAll('.orbit').forEach((el,i)=>ambient.to(el,{rotation:i%2?-360:360,transformOrigin:'50% 50%',duration:38+i*11},0));
      const rings=scene.querySelectorAll('.pulse-ring');
@@ -147,8 +147,10 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
      let length=0;
      try{length=path.getTotalLength();}catch(_){}
      if(!Number.isFinite(length)||length<1)return;
-     gsap.set(path,{strokeDasharray:length,strokeDashoffset:length,autoAlpha:.18});
-     tl.to(path,{strokeDashoffset:0,autoAlpha:1,duration:Math.min(1.65,Math.max(.75,length/360)),ease:'power2.inOut'},.3+i*.07);
+     // Avoid SVG dash-offset interpolation: it can create browser-dependent
+     // arc/half-ring artifacts on curved network paths. Reveal clean strokes only.
+     gsap.set(path,{attr:{'stroke-dasharray':'none','stroke-dashoffset':0},autoAlpha:.12});
+     tl.to(path,{autoAlpha:1,duration:.72,ease:'power2.out'},.3+i*.07);
    });
  }
  function show(next){
