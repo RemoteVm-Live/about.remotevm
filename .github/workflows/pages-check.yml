@@ -19,7 +19,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const sections = ['about-platform','live-streaming','video-calls','getting-started','remotevm-ecosystem'];
+          const sections = ['about-platform','services','capabilities','getting-started'];
           for (const id of sections) if (!html.includes('id="'+id+'"')) throw new Error('Missing section: '+id);
           if (!html.includes('embed.tawk.to/686eb59fbb70201915fe135b/default')) throw new Error('Tawk.to integration missing');
           if (html.split('<script').length - 1 !== html.split('</script>').length - 1) throw new Error('Unbalanced script tags');
