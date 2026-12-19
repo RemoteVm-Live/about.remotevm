@@ -387,28 +387,45 @@ pre,code{overflow-wrap:anywhere}
 }
 
 
-/* Original RemoteVM neon CTA treatment, scoped to READY WHEN YOU ARE */
+/* READY WHEN YOU ARE — faithful CTA styling from main/index.html */
 .final-cta .actions .btn{
- position:relative;isolation:isolate;min-height:50px;padding:0 23px;
- border:1px solid rgba(0,225,255,.55);border-radius:10px;
- color:#031017;background:var(--cyan,#00e1ff);
- font-size:12px;font-weight:800;letter-spacing:.1px;
- box-shadow:0 0 24px rgba(0,225,255,.18),inset 0 0 0 1px rgba(255,255,255,.08);
- transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+ position:relative;display:inline-block;isolation:isolate;overflow:hidden;
+ min-height:50px;padding:12px 25px;border:0;border-radius:10px;
+ color:var(--cyan,#00e1ff);background:transparent;text-decoration:none;
+ font-size:13px;font-weight:800;letter-spacing:.1px;
+ box-shadow:none;transition:color .5s,background .5s,transform .5s,box-shadow .5s;
 }
+.final-cta .actions .btn:nth-child(2){filter:hue-rotate(270deg)}
 .final-cta .actions .btn:hover,.final-cta .actions .btn:focus-visible{
- transform:translateY(-2px);
- box-shadow:0 0 30px rgba(0,225,255,.34),0 0 54px rgba(0,225,255,.12);
+ background:var(--cyan,#00e1ff);color:#05080f;
+ box-shadow:0 0 5px var(--cyan,#00e1ff),0 0 25px var(--cyan,#00e1ff),0 0 50px var(--cyan,#00e1ff),0 0 100px var(--cyan,#00e1ff);
+ transform:translateY(-4px);
 }
-.final-cta .actions .btn.ghost{
- color:#f2eaff;background:rgba(9,20,34,.82);
- border-color:rgba(255,66,208,.58);
- box-shadow:0 0 22px rgba(255,66,208,.14),inset 0 0 0 1px rgba(255,255,255,.035);
+.final-cta .actions .btn span{position:absolute;display:block;pointer-events:none}
+.final-cta .actions .btn span:nth-child(1){
+ top:0;left:-100%;width:100%;height:2px;
+ background:linear-gradient(90deg,transparent,var(--cyan,#00e1ff));
+ animation:finalCtaEdge1 1s linear infinite;
 }
-.final-cta .actions .btn.ghost:hover,.final-cta .actions .btn.ghost:focus-visible{
- border-color:rgba(255,66,208,.9);
- box-shadow:0 0 28px rgba(255,66,208,.3),0 0 52px rgba(255,66,208,.1);
+.final-cta .actions .btn span:nth-child(2){
+ top:-100%;right:0;width:2px;height:100%;
+ background:linear-gradient(180deg,transparent,var(--cyan,#00e1ff));
+ animation:finalCtaEdge2 1s linear infinite;animation-delay:.25s;
 }
+.final-cta .actions .btn span:nth-child(3){
+ bottom:0;right:-100%;width:100%;height:2px;
+ background:linear-gradient(270deg,transparent,var(--cyan,#00e1ff));
+ animation:finalCtaEdge3 1s linear infinite;animation-delay:.5s;
+}
+.final-cta .actions .btn span:nth-child(4){
+ bottom:-100%;left:0;width:2px;height:100%;
+ background:linear-gradient(360deg,transparent,var(--cyan,#00e1ff));
+ animation:finalCtaEdge4 1s linear infinite;animation-delay:.75s;
+}
+@keyframes finalCtaEdge1{0%{left:-100%}50%,100%{left:100%}}
+@keyframes finalCtaEdge2{0%{top:-100%}50%,100%{top:100%}}
+@keyframes finalCtaEdge3{0%{right:-100%}50%,100%{right:100%}}
+@keyframes finalCtaEdge4{0%{bottom:-100%}50%,100%{bottom:100%}}
 .final-cta .actions .btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:650px){
  .final-cta .actions{align-items:stretch}
@@ -416,6 +433,7 @@ pre,code{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){
  .final-cta .actions .btn{transition:none}
+ .final-cta .actions .btn span{animation:none!important}
  .final-cta .actions .btn:hover,.final-cta .actions .btn:focus-visible{transform:none}
 }
 
@@ -747,7 +765,7 @@ pre,code{overflow-wrap:anywhere}
    <details><summary>چند نفر می‌توانند در یک اتاق حضور داشته باشند؟</summary><p>ظرفیت به نوع اتاق، کیفیت انتخاب‌شده، توان CPU و پهنای باند وابسته است. محدودیت‌های سرویس Live و استودیو یکسان نیست؛ برای جلسه مهم، ظرفیت همان سرویس را در راهنما بررسی کنید.</p></details>
    <details><summary>آیا می‌توان از موبایل به‌عنوان وب‌کم استفاده کرد؟</summary><p>بله، ابزار Phone to Webcam برای اتصال دوربین موبایل از طریق QR و استفاده از آن به‌عنوان وب‌کم بی‌سیم ارائه شده است.</p></details>
   </div>
-  <div class="final-cta reveal"><span class="kicker">READY WHEN YOU ARE</span><h2>ارتباط بعدی‌تان را با RemoteVM شروع کنید</h2><p>سرویس مناسب را انتخاب کنید، اتاق خود را بسازید و تجربه ارتباط آنلاین را آغاز کنید.</p><div class="actions" style="justify-content:center;margin-top:0"><a class="btn primary" href="https://live.remotevm.ir/">شروع پخش زنده ↗</a><a class="btn ghost" href="https://call.remotevm.ir/">شروع تماس تصویری</a></div></div>
+  <div class="final-cta reveal"><span class="kicker">READY WHEN YOU ARE</span><h2>ارتباط بعدی‌تان را با RemoteVM شروع کنید</h2><p>سرویس مناسب را انتخاب کنید، اتاق خود را بسازید و تجربه ارتباط آنلاین را آغاز کنید.</p><div class="actions" style="justify-content:center;margin-top:0"><a class="btn primary" href="https://live.remotevm.ir/"><span></span><span></span><span></span><span></span>شروع پخش زنده ↗</a><a class="btn ghost" href="https://call.remotevm.ir/"><span></span><span></span><span></span><span></span>شروع تماس تصویری</a></div></div>
  </div>
 </section>
 <footer class="site-footer"><div class="section-inner footer-inner"><div>© RemoteVM — ابزارهای ارتباطی و انتقال تصویر</div><nav class="footer-links" aria-label="پیوندهای پایین صفحه"><a href="https://remotevm.ir/">صفحه اصلی</a><a href="https://live.remotevm.ir/">Live</a><a href="https://room.remotevm.ir/">Studio</a><a href="https://call.remotevm.ir/">Call</a><a href="https://classroom.remotevm.ir/">Classroom</a><a href="https://webcam.remotevm.ir/">Webcam</a></nav></div></footer>
