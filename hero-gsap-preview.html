@@ -386,6 +386,39 @@ pre,code{overflow-wrap:anywhere}
  .rv-live-console,.rv-live-screen:before,.rv-live-orbit,.rv-live-horizon,.rv-live-beam,.rv-live-beam:after,.rv-live-wave i{animation:none!important}
 }
 
+
+/* Original RemoteVM neon CTA treatment, scoped to READY WHEN YOU ARE */
+.final-cta .actions .btn{
+ position:relative;isolation:isolate;min-height:50px;padding:0 23px;
+ border:1px solid rgba(0,225,255,.55);border-radius:10px;
+ color:#031017;background:var(--cyan,#00e1ff);
+ font-size:12px;font-weight:800;letter-spacing:.1px;
+ box-shadow:0 0 24px rgba(0,225,255,.18),inset 0 0 0 1px rgba(255,255,255,.08);
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease;
+}
+.final-cta .actions .btn:hover,.final-cta .actions .btn:focus-visible{
+ transform:translateY(-2px);
+ box-shadow:0 0 30px rgba(0,225,255,.34),0 0 54px rgba(0,225,255,.12);
+}
+.final-cta .actions .btn.ghost{
+ color:#f2eaff;background:rgba(9,20,34,.82);
+ border-color:rgba(255,66,208,.58);
+ box-shadow:0 0 22px rgba(255,66,208,.14),inset 0 0 0 1px rgba(255,255,255,.035);
+}
+.final-cta .actions .btn.ghost:hover,.final-cta .actions .btn.ghost:focus-visible{
+ border-color:rgba(255,66,208,.9);
+ box-shadow:0 0 28px rgba(255,66,208,.3),0 0 52px rgba(255,66,208,.1);
+}
+.final-cta .actions .btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:650px){
+ .final-cta .actions{align-items:stretch}
+ .final-cta .actions .btn{width:100%;flex:1 1 100%;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+ .final-cta .actions .btn{transition:none}
+ .final-cta .actions .btn:hover,.final-cta .actions .btn:focus-visible{transform:none}
+}
+
 </style>
 </head>
 <body>
