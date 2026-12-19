@@ -55,17 +55,30 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
 </div></article>
 <article class="scene" data-scene="1" aria-label="تماس تصویری بدون نمایش آواتار">
 <div class="scene-art">
-<svg viewBox="0 0 640 600" role="img" aria-label="شبکه اتصال هم‌زمان چند نقطه">
-<defs><radialGradient id="conferenceHubGlow" gradientUnits="userSpaceOnUse" cx="320" cy="300" r="116"><stop offset="0" stop-color="#62e9df" stop-opacity=".22"/><stop offset=".48" stop-color="#287f91" stop-opacity=".09"/><stop offset="1" stop-color="#287f91" stop-opacity="0"/></radialGradient><linearGradient id="conferenceBeam" gradientUnits="userSpaceOnUse" x1="126" y1="192" x2="520" y2="210"><stop stop-color="#9d8cff" stop-opacity="0"/><stop offset=".5" stop-color="#62f2e6" stop-opacity=".95"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></linearGradient></defs>
-<g class="network-grid"><circle class="gridwire" cx="320" cy="300" r="240"/><circle class="gridwire" cx="320" cy="300" r="185"/><path class="gridwire" d="M80 300h480M320 60v480M150 130l340 340M490 130L150 470"/></g>
-<g class="network-routes"><path class="wire route" d="M320 300L126 192"/><path class="wire route violet" d="M320 300L520 210"/><path class="wire route" d="M320 300L170 455"/><path class="wire route violet" d="M320 300L490 430"/><path class="wire route" d="M126 192L520 210"/><path class="wire route violet" d="M170 455L490 430"/></g>
-<circle cx="320" cy="300" r="115" fill="url(#conferenceHubGlow)"/><circle class="hub" cx="320" cy="300" r="58" fill="none" stroke="#8cf5e7" stroke-width="1.4"/><circle class="hub-inner" cx="320" cy="300" r="33" fill="#59dce51a" stroke="#8cf5e766"/>
-<g class="hub-glyph" fill="none" stroke="#b5fff4" stroke-width="2"><path d="M301 300h38M320 281v38"/><circle cx="320" cy="300" r="11"/></g>
-<g class="endpoint"><circle class="node" cx="126" cy="192" r="11"/><circle class="node-v" cx="520" cy="210" r="11"/><circle class="node" cx="170" cy="455" r="11"/><circle class="node-v" cx="490" cy="430" r="11"/></g>
-<g class="endpoint-pulse"><circle class="pulse-ring" cx="126" cy="192" r="18"/><circle class="pulse-ring" cx="520" cy="210" r="18"/><circle class="pulse-ring" cx="170" cy="455" r="18"/><circle class="pulse-ring" cx="490" cy="430" r="18"/></g>
-<path class="beam beam-route" stroke="url(#conferenceBeam)" d="M126 192Q320 300 520 210"/>
+<svg viewBox="0 0 640 600" role="img" aria-label="اتاق کنفرانس حرفه‌ای با چهار پنل ارتباطی و هسته تبادل زنده">
+<defs>
+ <linearGradient id="confPanel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#123344" stop-opacity=".94"/><stop offset="1" stop-color="#0a1728" stop-opacity=".96"/></linearGradient>
+ <linearGradient id="confAccent"><stop stop-color="#54e8ec"/><stop offset="1" stop-color="#a795ff"/></linearGradient>
+ <radialGradient id="confCore"><stop stop-color="#6af3e4" stop-opacity=".28"/><stop offset="1" stop-color="#15394b" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="conf-backdrop"><path class="gridwire" d="M80 120H560M80 240H560M80 360H560M80 480H560M120 80V520M240 80V520M400 80V520M520 80V520"/><path d="M320 92V508M72 300H568" stroke="#6cdde8" stroke-opacity=".09" stroke-dasharray="2 10"/></g>
+<g class="conf-links" fill="none" stroke-width="1.5">
+ <path class="route conf-link" d="M320 300L174 180"/><path class="route violet conf-link" d="M320 300L466 180"/>
+ <path class="route conf-link" d="M320 300L174 420"/><path class="route violet conf-link" d="M320 300L466 420"/>
+ <path class="route conf-link faint-link" d="M174 180L466 180M174 420L466 420"/>
+</g>
+<g class="conf-panels">
+ <g class="conf-panel" transform="translate(92 112)"><rect width="164" height="132" rx="13" fill="url(#confPanel)" stroke="#58e6e7" stroke-opacity=".62"/><path d="M13 30H151" stroke="#72eaf0" stroke-opacity=".24"/><circle cx="17" cy="16" r="3" fill="#70f0cf"/><circle cx="29" cy="16" r="3" fill="#a99aff"/><rect x="17" y="45" width="130" height="62" rx="6" fill="#071522" stroke="#7cece8" stroke-opacity=".25"/><path d="M27 78h9l7-17 8 32 9-22 8 7h9l8-15 8 28 9-19 8 6h10l8-10 8 10h8" fill="none" stroke="#69e9e5" stroke-width="2"/><text x="18" y="122" fill="#8daebe" font-size="8" font-family="monospace">ROOM / 01</text></g>
+ <g class="conf-panel" transform="translate(384 112)"><rect width="164" height="132" rx="13" fill="url(#confPanel)" stroke="#a795ff" stroke-opacity=".65"/><path d="M13 30H151" stroke="#a795ff" stroke-opacity=".3"/><circle cx="17" cy="16" r="3" fill="#70f0cf"/><circle cx="29" cy="16" r="3" fill="#a99aff"/><rect x="17" y="45" width="130" height="62" rx="6" fill="#071522" stroke="#a795ff" stroke-opacity=".25"/><path d="M27 81h8l6-10 7 19 8-30 8 35 8-16 8 3h8l8-14 8 26 8-18 8 5h10l8-10 8 10" fill="none" stroke="#b6a7ff" stroke-width="2"/><text x="18" y="122" fill="#8daebe" font-size="8" font-family="monospace">ROOM / 02</text></g>
+ <g class="conf-panel" transform="translate(92 356)"><rect width="164" height="132" rx="13" fill="url(#confPanel)" stroke="#58e6e7" stroke-opacity=".62"/><path d="M13 30H151" stroke="#72eaf0" stroke-opacity=".24"/><circle cx="17" cy="16" r="3" fill="#70f0cf"/><circle cx="29" cy="16" r="3" fill="#a99aff"/><rect x="17" y="45" width="130" height="62" rx="6" fill="#071522" stroke="#7cece8" stroke-opacity=".25"/><path d="M27 78h9l7-17 8 32 9-22 8 7h9l8-15 8 28 9-19 8 6h10l8-10 8 10h8" fill="none" stroke="#69e9e5" stroke-width="2"/><text x="18" y="122" fill="#8daebe" font-size="8" font-family="monospace">ROOM / 03</text></g>
+ <g class="conf-panel" transform="translate(384 356)"><rect width="164" height="132" rx="13" fill="url(#confPanel)" stroke="#a795ff" stroke-opacity=".65"/><path d="M13 30H151" stroke="#a795ff" stroke-opacity=".3"/><circle cx="17" cy="16" r="3" fill="#70f0cf"/><circle cx="29" cy="16" r="3" fill="#a99aff"/><rect x="17" y="45" width="130" height="62" rx="6" fill="#071522" stroke="#a795ff" stroke-opacity=".25"/><path d="M27 81h8l6-10 7 19 8-30 8 35 8-16 8 3h8l8-14 8 26 8-18 8 5h10l8-10 8 10" fill="none" stroke="#b6a7ff" stroke-width="2"/><text x="18" y="122" fill="#8daebe" font-size="8" font-family="monospace">ROOM / 04</text></g>
+</g>
+<circle cx="320" cy="300" r="112" fill="url(#confCore)"/>
+<g class="conf-core"><circle class="hub" cx="320" cy="300" r="55" fill="#0a202d" stroke="#71eee5" stroke-width="1.5"/><circle class="hub-inner" cx="320" cy="300" r="42" fill="none" stroke="#a99aff" stroke-opacity=".62" stroke-dasharray="3 8"/><circle cx="320" cy="300" r="27" fill="#143e4a" stroke="#8df7e9" stroke-opacity=".7"/><path d="M310 290h20v20h-20zM315 285v-7h10v7M315 315v7h10v-7" fill="none" stroke="#c5fff5" stroke-width="1.7"/><text x="320" y="344" fill="#8edbdc" font-size="8" text-anchor="middle" font-family="monospace" letter-spacing="2">LIVE HUB</text></g>
+<g class="conf-packets"><circle class="conf-packet" cx="247" cy="240" r="4" fill="#9cfff0"/><circle class="conf-packet" cx="393" cy="240" r="4" fill="#b7a8ff"/><circle class="conf-packet" cx="247" cy="360" r="4" fill="#9cfff0"/><circle class="conf-packet" cx="393" cy="360" r="4" fill="#b7a8ff"/></g>
+<g class="conf-status"><circle cx="320" cy="76" r="4" fill="#7df2c0"/><text x="334" y="80" fill="#9ab6c4" font-size="9" font-family="monospace" letter-spacing="1.4">SESSION ACTIVE</text></g>
 </svg>
-<div class="scene-label label-a"><strong>VIDEO CONFERENCE</strong><span>4 NODES / LOW LATENCY</span></div><div class="scene-label label-b"><strong>PEER LINKS SECURED</strong><span>SYNC / ENCRYPTED</span></div>
+<div class="scene-label label-a"><strong>REAL-TIME CONFERENCE</strong><span>MULTI-ROOM / HD SIGNAL</span></div><div class="scene-label label-b"><strong>LIVE SESSION CORE</strong><span>LOW LATENCY / SYNCHRONIZED</span></div>
 </div></article>
 <article class="scene" data-scene="2" aria-label="همکاری و همگام‌سازی آنلاین">
 <div class="scene-art">
@@ -81,14 +94,28 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
 </div></article>
 <article class="scene" data-scene="3" aria-label="شبکه جهانی">
 <div class="scene-art">
-<svg viewBox="0 0 640 600" role="img" aria-label="شبکه جهانی و مسیرهای توزیع">
-<defs><radialGradient id="globalGlobeGlow" gradientUnits="userSpaceOnUse" cx="320" cy="300" r="230"><stop offset="0" stop-color="#173b4a" stop-opacity=".16"/><stop offset=".68" stop-color="#102b3a" stop-opacity=".07"/><stop offset="1" stop-color="#102b3a" stop-opacity="0"/></radialGradient><linearGradient id="globalBeamGradient" gradientUnits="userSpaceOnUse" x1="135" y1="245" x2="510" y2="240"><stop stop-color="#9d8cff" stop-opacity="0"/><stop offset=".5" stop-color="#62f2e6" stop-opacity=".95"/><stop offset="1" stop-color="#9d8cff" stop-opacity="0"/></linearGradient></defs><g class="globe-lines"><circle cx="320" cy="300" r="225" fill="url(#globalGlobeGlow)" stroke="#6fdde633"/><ellipse class="orbit" cx="320" cy="300" rx="225" ry="90"/><ellipse class="orbit" cx="320" cy="300" rx="95" ry="225"/><ellipse class="orbit" cx="320" cy="300" rx="180" ry="225" transform="rotate(55 320 300)"/><ellipse class="orbit" cx="320" cy="300" rx="180" ry="225" transform="rotate(-55 320 300)"/></g>
-<g class="world-routes"><path class="wire route" d="M135 245L320 300L510 240"/><path class="wire route violet" d="M135 245L480 405"/><path class="wire route" d="M320 75L480 405"/><path class="wire route violet" d="M320 300L320 75"/></g>
-<g class="world-nodes"><circle class="node" cx="135" cy="245" r="10"/><circle class="node-v" cx="320" cy="75" r="10"/><circle class="node" cx="510" cy="240" r="10"/><circle class="node-v" cx="480" cy="405" r="10"/><circle class="node" cx="320" cy="300" r="13"/></g>
-<g class="world-pulses"><circle class="pulse-ring" cx="135" cy="245" r="20"/><circle class="pulse-ring" cx="320" cy="75" r="20"/><circle class="pulse-ring" cx="510" cy="240" r="20"/><circle class="pulse-ring" cx="480" cy="405" r="20"/></g>
-<path class="beam global-beam" stroke="url(#globalBeamGradient)" d="M135 245Q320 20 510 240"/>
+<svg viewBox="0 0 640 600" role="img" aria-label="زیرساخت توزیع جهانی محتوا با هسته مرکزی و شش نقطه لبه">
+<defs><linearGradient id="globalCore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17495a"/><stop offset="1" stop-color="#10172e"/></linearGradient><radialGradient id="globalAura"><stop stop-color="#45dfe5" stop-opacity=".22"/><stop offset="1" stop-color="#45dfe5" stop-opacity="0"/></radialGradient></defs>
+<g class="global-grid"><path class="gridwire" d="M70 130H570M70 220H570M70 310H570M70 400H570M70 490H570M110 90V520M210 90V520M320 90V520M430 90V520M530 90V520"/><path d="M320 78V522M62 300H578" stroke="#6bdde7" stroke-opacity=".08" stroke-dasharray="2 9"/></g>
+<g class="global-routes" fill="none" stroke-width="1.5">
+ <path class="route global-route" d="M320 300L130 165"/><path class="route violet global-route" d="M320 300L320 112"/><path class="route global-route" d="M320 300L510 165"/>
+ <path class="route violet global-route" d="M320 300L535 365"/><path class="route global-route" d="M320 300L320 488"/><path class="route violet global-route" d="M320 300L105 365"/>
+ <path class="route global-route secondary-route" d="M130 165L320 112L510 165L535 365L320 488L105 365Z"/>
+</g>
+<g class="global-halo"><circle cx="320" cy="300" r="150" fill="url(#globalAura)"/><circle cx="320" cy="300" r="118" fill="none" stroke="#62e9e8" stroke-opacity=".18" stroke-dasharray="2 9"/><path d="M320 170l112 65v130l-112 65-112-65V235z" fill="none" stroke="#8e9bff" stroke-opacity=".28" stroke-width="1.2"/></g>
+<g class="global-core"><path d="M320 218l71 41v82l-71 41-71-41v-82z" fill="url(#globalCore)" stroke="#72eee6" stroke-width="1.5"/><path d="M320 239l52 30v60l-52 30-52-30v-60z" fill="none" stroke="#a99aff" stroke-opacity=".65" stroke-dasharray="3 7"/><rect x="299" y="278" width="42" height="42" rx="7" fill="#0b2736" stroke="#a1fff0"/><path d="M308 288h24M308 299h24M308 310h24" stroke="#9af6e8" stroke-width="2"/><text x="320" y="365" fill="#a7c6d2" font-size="9" text-anchor="middle" font-family="monospace" letter-spacing="2">GLOBAL CORE</text></g>
+<g class="global-edge">
+ <g transform="translate(130 165)"><rect x="-28" y="-22" width="56" height="44" rx="7" fill="#0b1d2b" stroke="#62e9e8" stroke-opacity=".8"/><path d="M-14 -8H14M-14 0H14M-14 8H5" stroke="#83eee5" stroke-width="2"/><circle class="edge-dot" cx="20" cy="-13" r="3" fill="#79f2c0"/></g>
+ <g transform="translate(320 112)"><rect x="-28" y="-22" width="56" height="44" rx="7" fill="#0b1d2b" stroke="#a99aff" stroke-opacity=".8"/><path d="M-14 -8H14M-14 0H14M-14 8H5" stroke="#b6a8ff" stroke-width="2"/><circle class="edge-dot" cx="20" cy="-13" r="3" fill="#79f2c0"/></g>
+ <g transform="translate(510 165)"><rect x="-28" y="-22" width="56" height="44" rx="7" fill="#0b1d2b" stroke="#62e9e8" stroke-opacity=".8"/><path d="M-14 -8H14M-14 0H14M-14 8H5" stroke="#83eee5" stroke-width="2"/><circle class="edge-dot" cx="20" cy="-13" r="3" fill="#79f2c0"/></g>
+ <g transform="translate(535 365)"><rect x="-28" y="-22" width="56" height="44" rx="7" fill="#0b1d2b" stroke="#a99aff" stroke-opacity=".8"/><path d="M-14 -8H14M-14 0H14M-14 8H5" stroke="#b6a8ff" stroke-width="2"/><circle class="edge-dot" cx="20" cy="-13" r="3" fill="#79f2c0"/></g>
+ <g transform="translate(320 488)"><rect x="-28" y="-22" width="56" height="44" rx="7" fill="#0b1d2b" stroke="#62e9e8" stroke-opacity=".8"/><path d="M-14 -8H14M-14 0H14M-14 8H5" stroke="#83eee5" stroke-width="2"/><circle class="edge-dot" cx="20" cy="-13" r="3" fill="#79f2c0"/></g>
+ <g transform="translate(105 365)"><rect x="-28" y="-22" width="56" height="44" rx="7" fill="#0b1d2b" stroke="#a99aff" stroke-opacity=".8"/><path d="M-14 -8H14M-14 0H14M-14 8H5" stroke="#b6a8ff" stroke-width="2"/><circle class="edge-dot" cx="20" cy="-13" r="3" fill="#79f2c0"/></g>
+</g>
+<g class="global-pulses"><circle class="edge-pulse" cx="130" cy="165" r="34"/><circle class="edge-pulse" cx="320" cy="112" r="34"/><circle class="edge-pulse" cx="510" cy="165" r="34"/><circle class="edge-pulse" cx="535" cy="365" r="34"/><circle class="edge-pulse" cx="320" cy="488" r="34"/><circle class="edge-pulse" cx="105" cy="365" r="34"/></g>
+<g class="global-packets"><circle class="global-packet" cx="225" cy="233" r="4" fill="#b8fff1"/><circle class="global-packet" cx="320" cy="205" r="4" fill="#b8aaff"/><circle class="global-packet" cx="418" cy="233" r="4" fill="#b8fff1"/></g>
 </svg>
-<div class="scene-label label-a"><strong>GLOBAL DELIVERY</strong><span>EDGE ROUTING / ACTIVE</span></div><div class="scene-label label-b"><strong>NETWORK OPTIMIZED</strong><span>CONNECTED WORLDWIDE</span></div>
+<div class="scene-label label-a"><strong>GLOBAL EDGE NETWORK</strong><span>SMART ROUTING / ACTIVE</span></div><div class="scene-label label-b"><strong>CONTENT DELIVERY</strong><span>6 EDGE REGIONS / ONLINE</span></div>
 </div></article>
 <div class="stage-caption"><span class="caption-name" data-caption>LIVE STREAMING</span><span class="pagination" aria-label="انتخاب صحنه"><button aria-label="پخش زنده" aria-current="true"></button><button aria-label="تماس تصویری" aria-current="false"></button><button aria-label="همکاری آنلاین" aria-current="false"></button><button aria-label="شبکه جهانی" aria-current="false"></button></span><span class="stage-index" data-index>01 / 04</span></div>
 </div></section>
@@ -120,17 +147,15 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
    const scene=scenes[current];
    ambient=gsap.timeline({repeat:-1,defaults:{ease:'none'}});
    if(current===1){
-     // Conference: rotate the central link field and send visible signal pulses.
-     ambient.to(scene.querySelector('.hub-inner'),{rotation:360,transformOrigin:'50% 50%',duration:12},0);
-     ambient.to(scene.querySelector('.hub'),{attr:{r:72},opacity:.55,duration:1.7,yoyo:true,repeat:1,ease:'sine.inOut'},0);
-     ambient.to(scene.querySelectorAll('.endpoint-pulse circle'),{attr:{r:29},opacity:.08,duration:1.8,stagger:.3,yoyo:true,repeat:1,ease:'sine.inOut'},0);
-     ambient.to(scene.querySelectorAll('.endpoint .node,.endpoint .node-v'),{scale:1.45,transformOrigin:'50% 50%',duration:.8,stagger:.32,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.conf-panel'),{y:-5,duration:1.8,stagger:.16,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelector('.hub-inner'),{rotation:360,transformOrigin:'50% 50%',duration:18,ease:'none'},0);
+     ambient.to(scene.querySelectorAll('.conf-packet'),{scale:1.8,opacity:.2,transformOrigin:'50% 50%',duration:1.1,stagger:.22,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.conf-panel rect:first-child'),{strokeOpacity:.95,duration:1.2,stagger:.2,yoyo:true,repeat:1,ease:'sine.inOut'},0);
    }else if(current===3){
-     // Global delivery: slow globe rotation, expanding edge rings and moving signal dash.
-     ambient.to(scene.querySelector('.globe-lines'),{scale:1.025,transformOrigin:'50% 50%',duration:8,yoyo:true,repeat:1,ease:'sine.inOut'},0);
-     ambient.to(scene.querySelectorAll('.world-pulses circle'),{attr:{r:34},opacity:.06,duration:2,stagger:.38,yoyo:true,repeat:1,ease:'sine.inOut'},0);
-     ambient.to(scene.querySelectorAll('.world-nodes .node,.world-nodes .node-v'),{scale:1.35,transformOrigin:'50% 50%',duration:.9,stagger:.28,yoyo:true,repeat:1,ease:'sine.inOut'},0);
-     ambient.to(scene.querySelector('.global-beam'),{opacity:.28,duration:1.5,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelector('.global-halo'),{rotation:12,scale:1.035,transformOrigin:'50% 50%',duration:5,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.edge-pulse'),{attr:{r:48},opacity:.04,duration:1.8,stagger:.16,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.global-edge'),{y:-3,duration:1.4,stagger:.12,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+     ambient.to(scene.querySelectorAll('.global-packet'),{opacity:.18,scale:.55,transformOrigin:'50% 50%',duration:.8,stagger:.2,yoyo:true,repeat:1,ease:'sine.inOut'},0);
    }else{
      scene.querySelectorAll('.orbit').forEach((el,i)=>ambient.to(el,{rotation:i%2?-360:360,transformOrigin:'50% 50%',duration:38+i*11},0));
      const rings=scene.querySelectorAll('.pulse-ring');
@@ -165,18 +190,17 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
    tl.fromTo(to.querySelector('.scene-art'),{rotationZ:next%2?-5:5,scale:.9},{rotationZ:0,scale:1,duration:1.12,ease:'expo.out'},.18);
    tl.fromTo(to.querySelectorAll('.scene-label'),{autoAlpha:0,y:18,x:next%2?14:-14},{autoAlpha:1,y:0,x:0,duration:.62,stagger:.12,ease:'power3.out'},.5);
    if(next===1){
-     // Conference scene: make the hub and four endpoints resolve in sequence.
-     tl.fromTo(to.querySelector('.hub'),{scale:.55,transformOrigin:'50% 50%',autoAlpha:.2},{scale:1,autoAlpha:1,duration:.8,ease:'back.out(1.5)'},.3);
-     tl.fromTo(to.querySelector('.hub-glyph'),{scale:.2,rotation:-90,transformOrigin:'50% 50%'},{scale:1,rotation:0,duration:.7,ease:'back.out(1.8)'},.52);
-     tl.fromTo(to.querySelectorAll('.endpoint .node,.endpoint .node-v'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.52,stagger:.13,ease:'back.out(2)'},.48);
-     tl.fromTo(to.querySelectorAll('.endpoint-pulse circle'),{attr:{r:7},autoAlpha:0},{attr:{r:19},autoAlpha:.65,duration:.7,stagger:.12,ease:'power2.out'},.55);
-     animatePaths(to,tl);
+     tl.fromTo(to.querySelectorAll('.conf-panel'),{autoAlpha:0,y:22,scale:.94,transformOrigin:'50% 50%'},{autoAlpha:1,y:0,scale:1,duration:.72,stagger:.1,ease:'power3.out'},.32);
+     tl.fromTo(to.querySelector('.hub'),{scale:.45,transformOrigin:'50% 50%',autoAlpha:.15},{scale:1,autoAlpha:1,duration:.85,ease:'back.out(1.5)'},.38);
+     tl.fromTo(to.querySelector('.hub-inner'),{rotation:-70,scale:.6,transformOrigin:'50% 50%'},{rotation:0,scale:1,duration:.9,ease:'power2.out'},.42);
+     tl.fromTo(to.querySelectorAll('.conf-link'),{autoAlpha:0},{autoAlpha:.8,duration:.7,stagger:.1,ease:'power2.out'},.45);
+     tl.fromTo(to.querySelectorAll('.conf-packet'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.45,stagger:.12,ease:'back.out(2)'},.85);
    }else if(next===3){
-     // Global scene: reveal the globe first, then draw routes and light up edge nodes.
-     tl.fromTo(to.querySelector('.globe-lines'),{scale:.78,rotation:-18,transformOrigin:'50% 50%',autoAlpha:.2},{scale:1,rotation:0,autoAlpha:1,duration:1.15,ease:'expo.out'},.22);
-     tl.fromTo(to.querySelectorAll('.world-nodes circle'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.55,stagger:.12,ease:'back.out(2)'},.65);
-     tl.fromTo(to.querySelectorAll('.world-pulses circle'),{attr:{r:8},autoAlpha:0},{attr:{r:21},autoAlpha:.6,duration:.75,stagger:.14,ease:'power2.out'},.72);
-     animatePaths(to,tl);
+     tl.fromTo(to.querySelector('.global-halo'),{scale:.78,rotation:-12,transformOrigin:'50% 50%',autoAlpha:.2},{scale:1,rotation:0,autoAlpha:1,duration:1.05,ease:'expo.out'},.22);
+     tl.fromTo(to.querySelector('.global-core'),{scale:.72,transformOrigin:'50% 50%',autoAlpha:.2},{scale:1,autoAlpha:1,duration:.9,ease:'back.out(1.35)'},.38);
+     tl.fromTo(to.querySelectorAll('.global-edge g'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.5,stagger:.1,ease:'back.out(1.8)'},.58);
+     tl.fromTo(to.querySelectorAll('.global-route'),{autoAlpha:0},{autoAlpha:.78,duration:.75,stagger:.09,ease:'power2.out'},.52);
+     tl.fromTo(to.querySelectorAll('.edge-pulse'),{attr:{r:12},autoAlpha:0},{attr:{r:34},autoAlpha:.55,duration:.65,stagger:.1,ease:'power2.out'},.76);
    }else{
      const nodes=to.querySelectorAll('.node,.node-v,.core-dot,.sync-points circle');
      if(nodes.length)tl.fromTo(nodes,{scale:.15,transformOrigin:'50% 50%'},{scale:1,duration:.55,stagger:.045,ease:'back.out(1.7)'},.34);
