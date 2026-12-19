@@ -563,53 +563,41 @@
 .content-container{margin-top:18px}
 @media(max-width:600px){.page-wrapper{padding:0 15px 30px}}
 
-/* RemoteVM hero visual — animated network hologram */
-.hero-visual{min-height:460px;perspective:1100px}
-.visual-frame{isolation:isolate;border-color:rgba(0,225,255,.32);background:radial-gradient(ellipse at 50% 48%,rgba(0,225,255,.095),transparent 48%),linear-gradient(145deg,rgba(13,30,49,.96),rgba(5,10,20,.94));box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 0 55px rgba(0,225,255,.055),0 0 45px rgba(0,225,255,.06)}
-.visual-frame:before,.visual-frame:after{z-index:5;pointer-events:none}
-.visual-top{position:relative;z-index:6}
-.system-status{display:inline-flex;align-items:center;gap:7px;color:var(--mint)}
-.system-status i{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:statusBlink 2s ease-in-out infinite}
-.visual-core{inset:17% 8% 16%;transform-style:preserve-3d}
-.core-aura{position:absolute;width:43%;aspect-ratio:1;border-radius:50%;background:rgba(0,225,255,.16);filter:blur(28px);animation:auraBreath 4.5s ease-in-out infinite}
-.orbit{width:78%;height:auto;border-color:rgba(0,225,255,.42);box-shadow:0 0 14px rgba(0,225,255,.08);transform-origin:center;animation:orbitSpin 18s linear infinite}
-.orbit.two{width:94%;border-color:rgba(255,66,208,.34);animation:orbitSpinReverse 25s linear infinite}
-.orbit-three{width:64%;border-color:rgba(0,239,173,.3);transform:rotate(78deg) scaleY(.52);animation:orbitSpin 31s linear infinite}
-.network-lines{position:absolute;inset:2% 0;width:100%;height:100%;overflow:visible;opacity:.8}
-.data-path{fill:none;stroke:url(#networkLine);stroke-width:1.1;stroke-dasharray:4 8;animation:dashFlow 13s linear infinite}
-.path-b{animation-duration:17s;animation-direction:reverse;opacity:.75}.path-c{animation-duration:21s;opacity:.45}
-.data-packet{fill:#b7f8ff;filter:drop-shadow(0 0 5px #00e1ff)}
-.packet-b{fill:#ff8be4;filter:drop-shadow(0 0 6px #ff42d0)}.packet-c{fill:#8affd5;filter:drop-shadow(0 0 5px #00efad)}
-.core-logo{position:relative;z-index:3;width:116px;height:116px;border-radius:34px;border-color:rgba(0,225,255,.78);background:radial-gradient(circle at 35% 25%,rgba(24,70,91,.98),rgba(5,15,27,.98) 72%);box-shadow:0 0 0 8px rgba(0,225,255,.035),0 0 38px rgba(0,225,255,.28),inset 0 0 30px rgba(0,225,255,.12);display:flex;flex-direction:column;gap:0;animation:coreFloat 5s ease-in-out infinite}
-.core-logo>span{line-height:1.1}.core-dot{color:var(--pink);text-shadow:0 0 12px var(--pink)}
-.core-logo small{font:8px/1.5 ui-monospace,monospace;letter-spacing:2px;color:var(--mint);font-weight:600}
-.node{z-index:4;width:9px;height:9px;animation:nodePulse 2.8s ease-in-out infinite}
-.node:after{content:"";position:absolute;inset:-7px;border:1px solid currentColor;border-radius:50%;opacity:.5;animation:nodeRipple 2.8s ease-out infinite}
-.node.n1{top:8%;right:24%;color:var(--cyan);animation-delay:-.4s}
-.node.n2{bottom:14%;left:17%;color:var(--pink);animation-delay:-1.2s}
-.node.n3{bottom:5%;right:29%;color:var(--mint);animation-delay:-1.8s}
-.node.n4{top:35%;left:7%;width:6px;height:6px;color:var(--cyan);animation-delay:-2.2s}
-.node-caption{position:absolute;color:rgba(151,190,211,.7);font:8px ui-monospace,monospace;letter-spacing:1px}
-.caption-a{top:4%;left:11%}.caption-b{bottom:7%;right:5%}
-.visual-scan{position:absolute;z-index:2;top:0;left:0;width:100%;height:42%;background:linear-gradient(180deg,transparent,rgba(0,225,255,.035) 48%,rgba(0,225,255,.12),transparent);transform:translateY(-120%);animation:scanPass 7s ease-in-out infinite;pointer-events:none}
-.visual-label{z-index:6}
-.visual-corner{position:absolute;z-index:6;width:22px;height:22px;pointer-events:none}
-.corner-a{top:13px;left:13px;border-top:1px solid rgba(255,66,208,.55);border-left:1px solid rgba(255,66,208,.55)}
-.corner-b{right:13px;bottom:13px;border-right:1px solid rgba(0,239,173,.5);border-bottom:1px solid rgba(0,239,173,.5)}
-.visual-glow{background:radial-gradient(circle,rgba(0,225,255,.18),rgba(255,66,208,.07) 48%,transparent 72%);filter:blur(52px);animation:glowDrift 8s ease-in-out infinite}
-@keyframes orbitSpin{from{transform:rotate(-25deg) scaleY(.52)}to{transform:rotate(335deg) scaleY(.52)}}
-@keyframes orbitSpinReverse{from{transform:rotate(55deg) scaleY(.52)}to{transform:rotate(-305deg) scaleY(.52)}}
-@keyframes dashFlow{to{stroke-dashoffset:-120}}
-@keyframes auraBreath{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.18);opacity:1}}
-@keyframes coreFloat{0%,100%{transform:translateY(0);box-shadow:0 0 0 8px rgba(0,225,255,.035),0 0 38px rgba(0,225,255,.28),inset 0 0 30px rgba(0,225,255,.12)}50%{transform:translateY(-5px);box-shadow:0 0 0 13px rgba(0,225,255,.025),0 0 52px rgba(0,225,255,.38),inset 0 0 35px rgba(0,225,255,.16)}}
-@keyframes nodePulse{0%,100%{transform:scale(.8);opacity:.72}50%{transform:scale(1.25);opacity:1}}
-@keyframes nodeRipple{0%{transform:scale(.45);opacity:.65}100%{transform:scale(1.7);opacity:0}}
-@keyframes scanPass{0%,12%{transform:translateY(-120%);opacity:0}22%{opacity:.8}75%{opacity:.65}90%,100%{transform:translateY(260%);opacity:0}}
-@keyframes glowDrift{0%,100%{transform:translate3d(-3%,1%,0) scale(.94)}50%{transform:translate3d(3%,-2%,0) scale(1.08)}}
-@keyframes statusBlink{0%,100%{opacity:1}50%{opacity:.4}}
-@media(max-width:768px){.hero-visual{min-height:360px}.visual-frame{width:min(100%,420px)}.visual-core{inset:18% 7% 17%}.core-logo{width:96px;height:96px;font-size:2.05rem}.node-caption{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.hero-visual *,.hero-visual *:before,.hero-visual *:after{animation:none!important;scroll-behavior:auto!important}.data-packet{display:none}.visual-scan{display:none}}
-
+/* RemoteVM network illustration — restrained motion, crisp technical detail */
+.hero-visual{min-height:460px;perspective:1200px}
+.visual-frame{isolation:isolate;overflow:hidden;border-color:rgba(112,190,210,.24);border-radius:22px;background:linear-gradient(150deg,rgba(11,25,39,.97),rgba(5,11,20,.98) 68%);box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.035)}
+.visual-frame:before,.visual-frame:after{z-index:5;pointer-events:none;width:48px;height:48px;opacity:.52}
+.visual-frame:before{top:17px;right:17px;border-color:rgba(0,225,255,.7)}
+.visual-frame:after{bottom:17px;left:17px;border-color:rgba(0,239,173,.55)}
+.visual-top{position:relative;z-index:6;padding:23px 25px;color:#8299aa;font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.35px}
+.visual-top i,.visual-index i{font-style:normal;color:rgba(0,225,255,.6)}
+.system-status{display:inline-flex;align-items:center;gap:8px;color:#8caeaa}
+.system-status i{width:6px;height:6px;border-radius:50%;background:#73d8b8;box-shadow:0 0 9px rgba(115,216,184,.42)}
+.visual-core{position:absolute;inset:17% 7% 15%;display:grid;place-items:center;transform-style:preserve-3d}
+.orbit{position:absolute;width:75%;height:auto;aspect-ratio:1;border:1px solid rgba(115,185,203,.16);border-radius:50%;transform:rotate(-24deg) scaleY(.46);transform-origin:center}
+.orbit-two{width:91%;border-color:rgba(255,112,207,.13);transform:rotate(55deg) scaleY(.43)}
+.orbit-three{width:61%;border-color:rgba(0,239,173,.14);transform:rotate(82deg) scaleY(.48)}
+.network-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.data-path{fill:none;stroke:url(#networkLine);stroke-width:1.15;stroke-dasharray:1000;stroke-dashoffset:0;opacity:.72}
+.path-b{opacity:.54}.path-c{opacity:.4;stroke-dasharray:3 7}.path-d{opacity:.32;stroke-dasharray:2 8}
+.network-node{fill:#a8e9ef;stroke:#07131d;stroke-width:2;opacity:.82}
+.node-b,.node-d{fill:#f1a8dc}.node-e,.node-f{fill:#8ce7c6}
+.network-labels{fill:#6e8799;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px;opacity:.78}
+.core-logo{position:relative;z-index:3;width:112px;height:112px;border:1px solid rgba(118,205,218,.38);border-radius:28px;background:linear-gradient(145deg,rgba(18,43,58,.96),rgba(5,16,27,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#d9f8fa;font-size:2.25rem;font-weight:800;letter-spacing:-1.5px;box-shadow:0 0 0 9px rgba(0,225,255,.018),0 12px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06)}
+.core-dot{color:#ef8bcf}
+.core-logo small{font:7px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.45px;color:#85c9bd;font-weight:500}
+.visual-label{position:absolute;z-index:6;right:25px;left:25px;bottom:27px;display:flex;justify-content:space-between;gap:12px;color:#7890a2;font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.8px}
+.visual-label b{color:#496477;font-weight:400}
+.signal{display:inline-flex;align-items:center;gap:7px;color:#91c9b7}
+.signal .pulse{width:5px;height:5px;background:#73d8b8;box-shadow:0 0 8px rgba(115,216,184,.45)}
+.visual-index{position:absolute;z-index:6;bottom:7px;left:25px;color:#536d7e;font:7px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
+.visual-corner{position:absolute;z-index:6;width:18px;height:18px;pointer-events:none}
+.corner-a{top:13px;left:13px;border-top:1px solid rgba(255,112,207,.42);border-left:1px solid rgba(255,112,207,.42)}
+.corner-b{right:13px;bottom:13px;border-right:1px solid rgba(0,239,173,.38);border-bottom:1px solid rgba(0,239,173,.38)}
+.visual-glow{background:radial-gradient(ellipse,rgba(0,185,210,.105),rgba(55,105,133,.045) 48%,transparent 72%);filter:blur(46px);opacity:.75}
+@media(max-width:768px){.hero-visual{min-height:360px}.visual-frame{width:min(100%,420px)}.visual-core{inset:18% 6% 16%}.core-logo{width:94px;height:94px;font-size:1.95rem}.visual-label{right:18px;left:18px;bottom:24px;font-size:8px}.visual-index{left:18px;font-size:6px}.network-labels{font-size:7px}}
+@media(max-width:420px){.visual-top{padding:20px 18px;font-size:8px}.visual-frame{border-radius:18px}.visual-core{inset:20% 4% 17%}.visual-label{font-size:7px;letter-spacing:.4px}.core-logo{width:82px;height:82px;border-radius:23px}}
+@media(prefers-reduced-motion:reduce){.hero-visual *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -634,28 +622,33 @@
   <div class="hero-actions"><a class="button" href="https://live.remotevm.ir/" target="_blank" rel="noopener noreferrer">شروع پخش زنده <span aria-hidden="true">↗</span></a><a class="button secondary" href="#services">کاوش سرویس‌ها <span aria-hidden="true">⌄</span></a></div>
   <div class="hero-meta"><span><strong>LIVE / WEB</strong>پخش و ارتباط در مرورگر</span><span><strong>CONNECTED</strong>ابزارهای مکمل یکپارچه</span><span><strong>BUILT FOR YOU</strong>ساده و قابل دسترس</span></div>
  </div>
- <div class="hero-visual" role="img" aria-label="نمای هولوگرافیک شبکه ارتباطی RemoteVM با هسته مرکزی و گره‌های متصل">
+ <div class="hero-visual" role="img" aria-label="نمودار انتزاعی معماری ارتباطی RemoteVM؛ مسیرهای داده میان گره‌های شبکه">
   <div class="visual-glow" aria-hidden="true"></div>
-  <div class="visual-frame">
-   <div class="visual-top"><span>REMOTEVM / NETWORK</span><span class="system-status"><i></i> SYS.ONLINE</span></div>
+  <div class="visual-frame" data-network-frame>
+   <div class="visual-top"><span>REMOTEVM <i>/</i> NETWORK MAP</span><span class="system-status"><i></i> SYSTEM ACTIVE</span></div>
    <div class="visual-core" aria-hidden="true">
-    <div class="core-aura"></div>
-    <div class="orbit orbit-one"></div><div class="orbit two orbit-two"></div><div class="orbit orbit-three"></div>
-    <svg class="network-lines" viewBox="0 0 420 300" preserveAspectRatio="none">
-     <defs><linearGradient id="networkLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e1ff" stop-opacity=".05"/><stop offset=".5" stop-color="#00e1ff" stop-opacity=".8"/><stop offset="1" stop-color="#ff42d0" stop-opacity=".25"/></linearGradient></defs>
-     <path class="data-path path-a" d="M55 65 C115 30 145 95 210 150 S315 245 365 220"/>
-     <path class="data-path path-b" d="M45 230 C120 265 140 190 210 150 S310 55 375 75"/>
-     <path class="data-path path-c" d="M105 25 C145 90 275 205 330 275"/>
-     <circle class="data-packet packet-a" r="3.5"><animateMotion dur="4.8s" repeatCount="indefinite" path="M55 65 C115 30 145 95 210 150 S315 245 365 220"/></circle>
-     <circle class="data-packet packet-b" r="3"><animateMotion dur="5.6s" begin="-2s" repeatCount="indefinite" path="M45 230 C120 265 140 190 210 150 S310 55 375 75"/></circle>
-     <circle class="data-packet packet-c" r="2.5"><animateMotion dur="6.2s" begin="-3s" repeatCount="indefinite" path="M105 25 C145 90 275 205 330 275"/></circle>
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+    <svg class="network-lines" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+     <defs>
+      <linearGradient id="networkLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e1ff" stop-opacity=".12"/><stop offset=".52" stop-color="#7bd9e8" stop-opacity=".72"/><stop offset="1" stop-color="#ff42d0" stop-opacity=".22"/></linearGradient>
+      <radialGradient id="networkCore"><stop offset="0" stop-color="#00e1ff" stop-opacity=".2"/><stop offset="1" stop-color="#00e1ff" stop-opacity="0"/></radialGradient>
+     </defs>
+     <circle cx="210" cy="150" r="112" fill="url(#networkCore)"/>
+     <path class="data-path path-a" pathLength="1000" d="M42 75 C92 75 116 112 158 128 S255 176 286 202 S344 224 382 224"/>
+     <path class="data-path path-b" pathLength="1000" d="M48 232 C104 232 126 194 164 174 S247 118 282 94 S340 68 376 68"/>
+     <path class="data-path path-c" pathLength="1000" d="M108 32 C138 82 170 102 210 150 S285 221 320 270"/>
+     <path class="data-path path-d" pathLength="1000" d="M210 150 C210 105 214 78 245 44"/>
+     <g class="network-nodes">
+      <circle class="network-node node-a" cx="42" cy="75" r="4"/><circle class="network-node node-b" cx="382" cy="224" r="4"/>
+      <circle class="network-node node-c" cx="48" cy="232" r="4"/><circle class="network-node node-d" cx="376" cy="68" r="4"/>
+      <circle class="network-node node-e" cx="108" cy="32" r="3"/><circle class="network-node node-f" cx="320" cy="270" r="3"/>
+     </g>
+     <g class="network-labels"><text x="25" y="58">EDGE / 01</text><text x="330" y="250">NODE / 04</text><text x="310" y="53">RELAY / 02</text></g>
     </svg>
-    <div class="core-logo"><span>R<span class="core-dot">.</span>VM</span><small>CONNECTED</small></div>
-    <i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i>
-    <span class="node-caption caption-a">NODE / 01</span><span class="node-caption caption-b">EDGE / 03</span>
+    <div class="core-logo"><span>R<span class="core-dot">.</span>VM</span><small>CONNECTED SYSTEMS</small></div>
    </div>
-   <div class="visual-scan" aria-hidden="true"></div>
-   <div class="visual-label"><span>REAL-TIME CONNECTION</span><span class="signal"><span class="pulse"></span> READY</span></div>
+   <div class="visual-label"><span>LIVE ROUTING <b>·</b> DISTRIBUTED NETWORK</span><span class="signal"><span class="pulse"></span> OPERATIONAL</span></div>
+   <span class="visual-index" aria-hidden="true">FIG. 01 <i>—</i> REMOTEVM INFRASTRUCTURE</span>
    <div class="visual-corner corner-a" aria-hidden="true"></div><div class="visual-corner corner-b" aria-hidden="true"></div>
   </div>
  </div>
@@ -756,6 +749,83 @@
             <p>© ۱۴۰۲ - ۱۴۰۳ تمامی حقوق برای <a href="/" class="glitch-text" data-text="RemoteVM.ir">RemoteVM.ir</a> محفوظ است.</p>
         </footer>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script>
+    (() => {
+      const frame = document.querySelector("[data-network-frame]");
+      const visual = document.querySelector(".hero-visual");
+      if (!frame || !visual || !window.gsap) return;
+
+      const gsap = window.gsap;
+      const mm = gsap.matchMedia();
+      let intro;
+      let ambient;
+      let observer;
+
+      mm.add({
+        reduce: "(prefers-reduced-motion: reduce)",
+        desktop: "(min-width: 769px)",
+        compact: "(max-width: 768px)"
+      }, (context) => {
+        if (context.conditions.reduce) return;
+
+        const compact = context.conditions.compact;
+        const paths = frame.querySelectorAll(".data-path");
+        const nodes = frame.querySelectorAll(".network-node");
+        const orbits = frame.querySelectorAll(".orbit");
+        const core = frame.querySelector(".core-logo");
+        const status = frame.querySelector(".system-status");
+        const labels = frame.querySelectorAll(".visual-label, .visual-index");
+
+        gsap.set(frame, { autoAlpha: 0, y: 12, scale: 0.985, transformOrigin: "50% 50%" });
+        gsap.set([core, labels, status], { autoAlpha: 0, y: 8 });
+        gsap.set(paths, { strokeDashoffset: 1000 });
+        gsap.set(nodes, { autoAlpha: 0, scale: 0.35, transformOrigin: "50% 50%" });
+        gsap.set(orbits, { autoAlpha: 0, scale: 0.94, transformOrigin: "50% 50%" });
+
+        const intro = gsap.timeline({
+          defaults: { ease: "power2.out" },
+          onComplete: () => ambient && ambient.play()
+        });
+        intro.addLabel("frame")
+          .to(frame, { autoAlpha: 1, y: 0, scale: 1, duration: 0.85 }, "frame")
+          .addLabel("topology", "-=0.3")
+          .to(orbits, { autoAlpha: 1, scale: 1, duration: 1.15, stagger: 0.12 }, "topology")
+          .to(paths, { strokeDashoffset: 0, duration: 1.65, stagger: 0.14, ease: "power1.inOut" }, "topology+=0.08")
+          .addLabel("nodes", "-=0.75")
+          .to(nodes, { autoAlpha: 0.86, scale: 1, duration: 0.42, stagger: 0.09, ease: "back.out(1.7)" }, "nodes")
+          .addLabel("identity", "-=0.25")
+          .to(core, { autoAlpha: 1, y: 0, duration: 0.72 }, "identity")
+          .to([labels, status], { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.08 }, "identity+=0.2");
+
+        const ambient = gsap.timeline({ paused: true });
+        ambient.addLabel("ambient")
+          .to(orbits[0], { rotation: 336, duration: compact ? 72 : 58, ease: "none", repeat: -1 }, "ambient")
+          .to(orbits[1], { rotation: -305, duration: compact ? 94 : 78, ease: "none", repeat: -1 }, "ambient")
+          .to(orbits[2], { rotation: 442, duration: compact ? 112 : 96, ease: "none", repeat: -1 }, "ambient")
+          .to(nodes, { scale: 1.18, autoAlpha: 1, duration: 2.6, stagger: 0.38, yoyo: true, repeat: -1, ease: "sine.inOut" }, "ambient");
+
+        observer = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            if (intro.progress() < 1) intro.play();
+            else ambient.play();
+          } else {
+            intro.pause();
+            ambient.pause();
+          }
+        }, { threshold: 0.18 });
+        observer.observe(visual);
+
+        return () => {
+          observer && observer.disconnect();
+          intro.kill();
+          ambient.kill();
+        };
+      });
+
+      window.addEventListener("pagehide", () => mm.revert(), { once: true });
+    })();
+    </script>
     <script>
         // Optimize glitch animations with IntersectionObserver
         const observer = new IntersectionObserver((entries) => {
@@ -782,7 +852,7 @@
             }
             setTimeout(typeMainTitle, 1200);
         }
-    </script
+    </script>
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
     var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
