@@ -175,7 +175,6 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
      tl.fromTo(to.querySelectorAll('.world-nodes circle'),{scale:0,transformOrigin:'50% 50%'},{scale:1,duration:.55,stagger:.12,ease:'back.out(2)'},.65);
      tl.fromTo(to.querySelectorAll('.world-pulses circle'),{attr:{r:8},autoAlpha:0},{attr:{r:21},autoAlpha:.6,duration:.75,stagger:.14,ease:'power2.out'},.72);
      animatePaths(to,tl);
-     tl.fromTo(to.querySelector('.global-beam'),{strokeDasharray:500,strokeDashoffset:500},{strokeDashoffset:0,duration:1.5,ease:'power2.inOut'},.45);
    }else{
      const nodes=to.querySelectorAll('.node,.node-v,.core-dot,.sync-points circle');
      if(nodes.length)tl.fromTo(nodes,{scale:.15,transformOrigin:'50% 50%'},{scale:1,duration:.55,stagger:.045,ease:'back.out(1.7)'},.34);
