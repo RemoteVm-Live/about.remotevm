@@ -1,0 +1,36 @@
+name: Pages quality checks
+on:
+  push:
+    branches: [main, Gpt-design]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate required files and local links
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const required = ['index.html','404.html','CNAME','assets/css/main.css','assets/js/main.js','docs/index.html','robots.txt','sitemap.xml'];
+          for (const file of required) if (!fs.existsSync(file)) throw new Error('Missing required file: '+file);
+          const html = fs.readFileSync('index.html','utf8');
+          for (const needle of ['<html lang="fa" dir="rtl">','name="description"','property="og:title"','/assets/css/main.css','/assets/js/main.js']) if (!html.includes(needle)) throw new Error('index.html missing '+needle);
+          for (const file of ['index.html','404.html','docs/index.html']) {
+            const content=fs.readFileSync(file,'utf8');
+            if ((content.match(/<script\b/gi)||[]).length !== (content.match(/<\/script>/gi)||[]).length) throw new Error('Unbalanced script tags: '+file);
+            if ((content.match(/<main\b/gi)||[]).length !== 1) throw new Error('Expected one main element: '+file);
+          }
+          const css=fs.readFileSync('assets/css/main.css','utf8');
+          const js=fs.readFileSync('assets/js/main.js','utf8');
+          if ((css.match(/{/g)||[]).length !== (css.match(/}/g)||[]).length) throw new Error('Unbalanced CSS braces');
+          new Function(js);
+          console.log('Static site checks passed.');
+          NODE
