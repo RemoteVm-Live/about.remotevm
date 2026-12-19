@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://about.remotevm.ir/sitemap.xml
