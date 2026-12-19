@@ -98,62 +98,98 @@ svg .wire{fill:none;stroke:#56dce9;stroke-width:1.2;opacity:.45}.gridwire{fill:n
 <script>
 (()=> {
  const hero=document.querySelector('.hero'),visual=document.querySelector('.visual'),stage=document.querySelector('[data-stage]');
- if(!hero||!visual||!stage||!window.gsap||!window.ScrollTrigger)return;
- const gsap=window.gsap,ST=window.ScrollTrigger;gsap.registerPlugin(ST);
+ if(!hero||!visual||!stage)return;
+ const gsap=window.gsap,ST=window.ScrollTrigger;
+ if(!gsap){
+   document.documentElement.classList.add('motion-fallback');
+   return;
+ }
+ if(ST)gsap.registerPlugin(ST);
  const scenes=[...stage.querySelectorAll('[data-scene]')],buttons=[...stage.querySelectorAll('.pagination button')];
  const caption=stage.querySelector('[data-caption]'),index=stage.querySelector('[data-index]'),hud=stage.querySelector('[data-hud]');
  const names=['LIVE STREAMING','VIDEO CONFERENCING','COLLABORATION','GLOBAL DELIVERY'];
  const descriptors=['STREAM ENGINE / SIGNAL LOCKED','REAL-TIME / MULTI-NODE SESSION','WORKSPACE / LIVE SYNCHRONIZATION','EDGE NETWORK / GLOBAL ROUTING'];
- let current=0,auto=null,ambient=null,inside=false,hover=false,manual=false,disposed=false;
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let current=0,auto=null,ambient=null,visibilityTrigger=null,disposed=false,inside=false;
+ const setMeta=i=>{caption.textContent=names[i];index.textContent='0'+(i+1)+' / 04';hud.textContent=descriptors[i];buttons.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));};
  const stopAuto=()=>{if(auto){auto.kill();auto=null;}};
- const schedule=()=>{stopAuto();if(disposed||!inside||hover||manual||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;auto=gsap.delayedCall(5.8,()=>{show(current+1);schedule();});};
+ const stopAmbient=()=>{if(ambient){ambient.kill();ambient=null;}};
+ const startAmbient=()=>{
+   stopAmbient();
+   if(reduce||!inside||document.hidden)return;
+   const scene=scenes[current];
+   ambient=gsap.timeline({repeat:-1,defaults:{ease:'none'}});
+   const orbits=scene.querySelectorAll('.orbit');
+   orbits.forEach((el,i)=>ambient.to(el,{rotation:i%2?-360:360,transformOrigin:'50% 50%',duration:38+i*11},0));
+   const pulses=scene.querySelectorAll('.pulse-ring,.endpoint-pulse circle,.world-pulses circle');
+   if(pulses.length)ambient.to(pulses,{attr:{r:(i,t)=>Number(t.getAttribute('r'))+12},opacity:.12,duration:2.2,stagger:.28,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+ };
+ const schedule=()=>{
+   stopAuto();
+   if(reduce||disposed||!inside||document.hidden)return;
+   auto=gsap.delayedCall(5.2,()=>{show(current+1);});
+ };
  function show(next){
-   next=(next+4)%4;if(next===current)return;
-   const old=current,from=scenes[old],to=scenes[next];current=next;
-   buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
-   caption.textContent=names[current];index.textContent='0'+(current+1)+' / 04';hud.textContent=descriptors[current];
-   const tl=gsap.timeline({defaults:{overwrite:'auto'},onComplete:schedule});
-   tl.addLabel('depart',0).addLabel('arrive',.22);
-   tl.to(from,{autoAlpha:0,scale:.91,rotationY:old%2?9:-9,z:-90,duration:.58,ease:'power3.in'},'depart');
-   tl.to(from.querySelector('.scene-art'),{rotationZ:old%2?5:-5,scale:.94,duration:.55,ease:'power2.in'},'depart');
-   tl.fromTo(to,{autoAlpha:0,scale:1.12,rotationY:next%2?-13:13,z:110},{autoAlpha:1,scale:1,rotationY:0,z:0,duration:1.08,ease:'power4.out'},'arrive');
-   tl.fromTo(to.querySelector('.scene-art'),{rotationZ:next%2?-7:7,scale:.88},{rotationZ:0,scale:1,duration:1.15,ease:'expo.out'},'arrive');
-   tl.fromTo(to.querySelectorAll('.scene-label'),{autoAlpha:0,y:18,x:next%2?16:-16},{autoAlpha:1,y:0,x:0,duration:.6,stagger:.12,ease:'power3.out'},'arrive+=.42');
-   const activeNodes=to.querySelectorAll('.node,.node-v,.core-dot,.sync-points circle');
-   if(activeNodes.length)tl.fromTo(activeNodes,{scale:.1,transformOrigin:'center center'},{scale:1,duration:.62,stagger:.055,ease:'back.out(1.8)'},'arrive+=.18');
+   next=(next+4)%4;
+   if(next===current){schedule();return;}
+   const from=scenes[current],to=scenes[next],previous=current;
+   current=next;setMeta(current);
+   stopAmbient();
+   const tl=gsap.timeline({defaults:{overwrite:'auto'},onComplete:()=>{startAmbient();schedule();}});
+   tl.to(from,{autoAlpha:0,scale:.88,rotationY:previous%2?12:-12,z:-100,duration:.62,ease:'power3.in'},0);
+   tl.to(from.querySelector('.scene-art'),{rotationZ:previous%2?5:-5,scale:.93,duration:.6,ease:'power2.in'},0);
+   tl.fromTo(to,{autoAlpha:0,scale:1.13,rotationY:next%2?-15:15,z:120},{autoAlpha:1,scale:1,rotationY:0,z:0,duration:1.05,ease:'power4.out'},.2);
+   tl.fromTo(to.querySelector('.scene-art'),{rotationZ:next%2?-8:8,scale:.86},{rotationZ:0,scale:1,duration:1.2,ease:'expo.out'},.2);
+   tl.fromTo(to.querySelectorAll('.scene-label'),{autoAlpha:0,y:22,x:next%2?18:-18},{autoAlpha:1,y:0,x:0,duration:.65,stagger:.13,ease:'power3.out'},.52);
+   const nodes=to.querySelectorAll('.node,.node-v,.core-dot,.sync-points circle');
+   if(nodes.length)tl.fromTo(nodes,{scale:.15,transformOrigin:'center center'},{scale:1,duration:.55,stagger:.045,ease:'back.out(1.7)'},.34);
    const paths=to.querySelectorAll('.route,.beam,.module-link');
-   if(paths.length)tl.fromTo(paths,{strokeDasharray:'4 12',strokeDashoffset:90,autoAlpha:.2},{strokeDashoffset:0,autoAlpha:.9,duration:1.35,stagger:.09,ease:'power2.inOut'},'arrive+=.16');
+   if(paths.length)tl.fromTo(paths,{strokeDasharray:'5 13',strokeDashoffset:110,autoAlpha:.15},{strokeDashoffset:0,autoAlpha:.9,duration:1.25,stagger:.07,ease:'power2.inOut'},.28);
    return tl;
  }
- const mm=gsap.matchMedia();
- mm.add({reduce:'(prefers-reduced-motion: reduce)',mobile:'(max-width: 560px)'},ctx=>{
-   const {reduce,mobile}=ctx.conditions;
-   gsap.set(scenes,{autoAlpha:0,scale:1,rotationY:0,z:0});gsap.set(scenes[0],{autoAlpha:1});
-   if(reduce){
-     buttons.forEach((b,i)=>b.addEventListener('click',()=>{scenes.forEach((s,j)=>gsap.set(s,{autoAlpha:j===i}));current=i;caption.textContent=names[i];index.textContent='0'+(i+1)+' / 04';hud.textContent=descriptors[i];buttons.forEach((x,j)=>x.setAttribute('aria-current',String(j===i)));}));
-     return;
-   }
-   gsap.set('.copy > *',{autoAlpha:0,y:24});gsap.set('.visual',{autoAlpha:0,x:mobile?0:-32,scale:.96});
-   gsap.set('.scene-label',{autoAlpha:0,y:14});
-   const intro=gsap.timeline({defaults:{ease:'power3.out'},scrollTrigger:{trigger:hero,start:'top 78%',once:true}});
-   intro.to('.copy > *',{autoAlpha:1,y:0,duration:.72,stagger:.09},0).to(visual,{autoAlpha:1,x:0,scale:1,duration:1.1},.14)
-     .fromTo('.scene.active .scene-art',{scale:.9,rotationZ:-4},{scale:1,rotationZ:0,duration:1.25,ease:'expo.out'},.18)
-     .to('.scene.active .scene-label',{autoAlpha:1,y:0,duration:.6,stagger:.15},.72);
-   const visibility=ST.create({trigger:visual,start:'top bottom',end:'bottom top',onEnter:()=>{inside=true;schedule();},onEnterBack:()=>{inside=true;schedule();},onLeave:()=>{inside=false;stopAuto();},onLeaveBack:()=>{inside=false;stopAuto();}});
-   const enter=()=>{hover=true;stopAuto();},leave=()=>{hover=false;schedule();};
-   visual.addEventListener('mouseenter',enter);visual.addEventListener('mouseleave',leave);
-   const visibilityChange=()=>document.hidden?stopAuto():schedule();document.addEventListener('visibilitychange',visibilityChange);
-   buttons.forEach((b,i)=>b.addEventListener('click',()=>{manual=false;stopAuto();show(i);}));
-   ambient=gsap.timeline({repeat:-1,defaults:{ease:'none'}});
-   ambient.to('.scene.active .orbit-a',{rotation:360,transformOrigin:'center center',duration:44},0)
-     .to('.scene.active .orbit-b',{rotation:-360,transformOrigin:'center center',duration:58},0)
-     .to('.scene.active .orbit-c',{rotation:360,transformOrigin:'center center',duration:66},0);
-   gsap.to('.ring-a',{attr:{r:184},opacity:.05,duration:2.5,repeat:-1,yoyo:true,ease:'sine.inOut'});
-   gsap.to('.ring-b',{attr:{r:205},opacity:.02,duration:3.2,repeat:-1,yoyo:true,ease:'sine.inOut'});
-   gsap.to('.endpoint-pulse circle,.world-pulses circle',{attr:{r:30},opacity:.05,duration:1.8,stagger:.25,repeat:-1,yoyo:true,ease:'sine.inOut'});
-   return ()=>{inside=false;stopAuto();if(ambient){ambient.kill();ambient=null;}visual.removeEventListener('mouseenter',enter);visual.removeEventListener('mouseleave',leave);document.removeEventListener('visibilitychange',visibilityChange);visibility.kill();};
- });
- window.addEventListener('pagehide',()=>{disposed=true;stopAuto();mm.revert();ST.getAll().forEach(t=>t.kill());},{once:true});
+ // Establish a visible first frame before starting any optional scroll behavior.
+ gsap.set(scenes,{autoAlpha:0,scale:1,rotationY:0,z:0});
+ gsap.set(scenes[0],{autoAlpha:1});
+ gsap.set(scenes[0].querySelectorAll('.scene-label'),{autoAlpha:1,y:0,x:0});
+ setMeta(0);
+ if(reduce){
+   buttons.forEach((b,i)=>b.addEventListener('click',()=>{scenes.forEach((s,j)=>gsap.set(s,{autoAlpha:j===i}));current=i;setMeta(i);}));
+   return;
+ }
+ // Intro animation is independent of ScrollTrigger, so it cannot be blocked by
+ // an already-passed scroll start position or a missing ScrollTrigger CDN file.
+ const intro=gsap.timeline({defaults:{ease:'power3.out'}});
+ intro.fromTo('.copy > *',{autoAlpha:0,y:22},{autoAlpha:1,y:0,duration:.68,stagger:.085},0)
+      .fromTo(visual,{autoAlpha:0,y:20,scale:.96},{autoAlpha:1,y:0,scale:1,duration:1.05,ease:'expo.out'},.12)
+      .fromTo(scenes[0].querySelector('.scene-art'),{scale:.88,rotationZ:-5},{scale:1,rotationZ:0,duration:1.35,ease:'expo.out'},.12)
+      .fromTo(scenes[0].querySelectorAll('.scene-label'),{autoAlpha:0,y:16},{autoAlpha:1,y:0,duration:.65,stagger:.12},.55);
+ const updateVisibility=()=>{
+   const r=visual.getBoundingClientRect();
+   const now=r.bottom>0&&r.top<window.innerHeight;
+   if(now===inside)return;
+   inside=now;
+   if(inside){startAmbient();schedule();}
+   else{stopAuto();stopAmbient();}
+ };
+ if(ST){
+   visibilityTrigger=ST.create({trigger:visual,start:'top bottom',end:'bottom top',onToggle:self=>{inside=self.isActive;if(inside){startAmbient();schedule();}else{stopAuto();stopAmbient();}}});
+ }else{
+   window.addEventListener('scroll',updateVisibility,{passive:true});
+   window.addEventListener('resize',updateVisibility);
+   updateVisibility();
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>{stopAuto();show(i);}));
+ const onVisibility=()=>{if(document.hidden){stopAuto();stopAmbient();}else updateVisibility();};
+ document.addEventListener('visibilitychange',onVisibility);
+ // ScrollTrigger can refresh after fonts/layout settle; safe refresh avoids stale positions.
+ if(ST)window.addEventListener('load',()=>ST.refresh(true),{once:true});
+ window.addEventListener('pagehide',()=>{
+   disposed=true;stopAuto();stopAmbient();
+   if(visibilityTrigger)visibilityTrigger.kill();
+   if(!ST){window.removeEventListener('scroll',updateVisibility);window.removeEventListener('resize',updateVisibility);}
+   document.removeEventListener('visibilitychange',onVisibility);
+   intro.kill();
+ },{once:true});
 })();
 </script>
 </body></html>
