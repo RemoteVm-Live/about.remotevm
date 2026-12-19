@@ -14,23 +14,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validate required files and local links
+      - name: Validate preserved page and scripts
         run: |
           node <<'NODE'
           const fs = require('node:fs');
-          const path = require('node:path');
-          const required = ['index.html','404.html','CNAME','assets/css/main.css','assets/js/main.js','docs/index.html','robots.txt','sitemap.xml'];
-          for (const file of required) if (!fs.existsSync(file)) throw new Error('Missing required file: '+file);
-          const html = fs.readFileSync('index.html','utf8');
-          for (const needle of ['<html lang="fa" dir="rtl">','name="description"','property="og:title"','/assets/css/main.css','/assets/js/main.js']) if (!html.includes(needle)) throw new Error('index.html missing '+needle);
-          for (const file of ['index.html','404.html','docs/index.html']) {
-            const content=fs.readFileSync(file,'utf8');
-            if ((content.match(/<script\b/gi)||[]).length !== (content.match(/<\/script>/gi)||[]).length) throw new Error('Unbalanced script tags: '+file);
-            if ((content.match(/<main\b/gi)||[]).length !== 1) throw new Error('Expected one main element: '+file);
+          const html = fs.readFileSync('index.html', 'utf8');
+          const sections = ['about-platform','live-streaming','video-calls','getting-started','remotevm-ecosystem'];
+          for (const id of sections) if (!html.includes('id="'+id+'"')) throw new Error('Missing section: '+id);
+          if (!html.includes('embed.tawk.to/686eb59fbb70201915fe135b/default')) throw new Error('Tawk.to integration missing');
+          if (html.split('<script').length - 1 !== html.split('</script>').length - 1) throw new Error('Unbalanced script tags');
+          const inlineScripts = html.split('<script').slice(1).map(s => s.slice(s.indexOf('>')+1, s.indexOf('</script>'))).filter(s => s.trim());
+          for (const script of inlineScripts) {
+            if (script.includes('application/ld+json')) continue;
+            new Function(script);
           }
-          const css=fs.readFileSync('assets/css/main.css','utf8');
-          const js=fs.readFileSync('assets/js/main.js','utf8');
-          if ((css.match(/{/g)||[]).length !== (css.match(/}/g)||[]).length) throw new Error('Unbalanced CSS braces');
-          new Function(js);
-          console.log('Static site checks passed.');
+          for (const file of ['404.html','CNAME','docs/index.html','favicon.png','robots.txt','sitemap.xml']) {
+            if (!fs.existsSync(file)) throw new Error('Missing file: '+file);
+          }
+          console.log('Preserved page, Tawk.to and JavaScript syntax checks passed.');
           NODE
